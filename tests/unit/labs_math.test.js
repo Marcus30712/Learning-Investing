@@ -81,3 +81,13 @@ test("PRICE_PATHS: 세 가지 흐름, 각각 12개 가격과 이름", () => {
     assert.equal(typeof p.label, "string");
   }
 });
+
+test("rates.json: 확인된 2026년 12월 기준 값과 출처", async () => {
+  const { readFileSync } = await import("node:fs");
+  const r = JSON.parse(readFileSync(new URL("../../src/labs/rates.json", import.meta.url), "utf8"));
+  assert.equal(r.checked, true);
+  assert.equal(r.asOf, "2026-12");
+  for (const k of ["generalRate", "isaRate", "isaFree", "isaFreeSeomin"]) assert.ok(r[k] > 0, k);
+  assert.ok(Array.isArray(r.sources) && r.sources.length >= 1);
+  for (const s of r.sources) assert.ok(s.title && /^https:\/\//.test(s.url));
+});
