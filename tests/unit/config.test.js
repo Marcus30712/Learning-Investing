@@ -8,7 +8,7 @@ test("loadConfig({}): 기본값", () => {
   assert.equal(c.id, "learning-app");
   assert.equal(c.lang, "ko");
   assert.equal(c.keepExample, false);
-  assert.deepEqual(Object.keys(c).sort(), ["color", "iconText", "id", "keepExample", "lang", "name", "tagline"]);
+  assert.deepEqual(Object.keys(c).sort(), ["color", "features", "iconText", "id", "keepExample", "lang", "name", "tagline"]);
 });
 
 test("loadConfig: 이상한 입력도 기본값", () => {
@@ -49,4 +49,16 @@ test("app.config.json은 읽히고 id 모양이 맞다", () => {
   assert.equal(typeof raw, "object");
   assert.match(raw.id, /^[a-z0-9-]{2,40}$/);
   assert.equal(loadConfig(raw).id, raw.id);
+});
+
+test("features 기본값", () => {
+  assert.deepEqual(loadConfig({}).features, { guide: false, labs: false, explain: false, sourceView: true, intro: false });
+});
+
+test("features 이상한 값은 기본값", () => {
+  const f = loadConfig({ features: { guide: "yes", labs: true, sourceView: 0 } }).features;
+  assert.equal(f.guide, false);
+  assert.equal(f.labs, true);
+  assert.equal(f.sourceView, true);
+  assert.deepEqual(loadConfig({ features: "x" }).features, loadConfig({}).features);
 });

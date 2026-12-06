@@ -79,3 +79,14 @@ test("en.json: 화면 문구(t``) 열쇠마다 영어가 있고, 레벨 칭호·
   const hangul = Object.entries({ ...en.ui, ...en.data }).filter(([, v]) => /[가-힣]/.test(v));
   assert.deepEqual(hangul, []);
 });
+
+test("출처 숨기기: setSourceView(false)면 출처 줄과 근거 단추가 없다", async () => {
+  const sv = await import("../../src/ui/sourceview.js");
+  const pack = { sources: [{ id: "a", title: "자료" }] };
+  sv.setSourceView(false);
+  assert.equal(sv.sourceViewOn(), false);
+  assert.equal(sv.srcLine(pack, { id: "a" }), null);
+  assert.equal(sv.sourceButton(pack, { id: "a" }), null);
+  sv.setSourceView(true);
+  assert.equal(sv.sourceViewOn(), true);
+});
