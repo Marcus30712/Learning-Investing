@@ -88,7 +88,7 @@ function renderLab(root, app, id, extra = null) {
       el("p", { class: "example-note" }, def.exampleNote),
       el("section", { class: "lab-ins" }, def.inputs.map(control)),
       out),
-    tabBar("labs", (x) => app.show(x), app.cfg.features)));
+    tabBar("labs", (x) => app.show(x), app.cfg.features, () => app.show("labs"))));
 }
 
 export function render(root, app, params = {}) {

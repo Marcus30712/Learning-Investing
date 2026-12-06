@@ -224,3 +224,36 @@ def test_home_language_dropdown(open_page, invest_url):
     page.wait_for_selector(".home-screen")
     expect(page.locator("header.top #home-lang")).to_have_value("en")
     assert p.errors == []
+
+
+def _scroll_down(page):
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+    page.wait_for_function("window.scrollY > 100")
+
+
+def test_tab_again_scrolls_to_top(open_page, invest_url):
+    """보고 있는 탭을 다시 누르면 맨 위로 올라간다(학습·실험실·사전·설정 모두)"""
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.set_viewport_size({"width": 390, "height": 500})  # 짧은 화면이라 어느 탭이든 스크롤이 생긴다
+    for tab, screen in (("home", ".home-screen"), ("labs", ".labs-screen"), ("glossary", ".glossary-screen"), ("settings", ".settings-screen")):
+        page.locator(f'.tabbar [data-go="{tab}"]').click()
+        page.wait_for_selector(screen)
+        _scroll_down(page)
+        page.locator(f'.tabbar [data-go="{tab}"]').click()
+        page.wait_for_function("window.scrollY === 0", timeout=3000)
+        expect(page.locator(screen)).to_be_visible()  # 다른 화면으로 가지 않는다
+    assert p.errors == []
+
+
+def test_labs_tab_inside_lab_returns_to_list(open_page, invest_url):
+    """실험실 하나를 연 채 실험실 탭을 누르면 실험실 목록 맨 위로 돌아간다"""
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator('.tabbar [data-go="labs"]').click()
+    page.locator('.lab-card[data-lab="repay"]').click()
+    page.wait_for_selector('.lab-screen[data-lab="repay"]')
+    page.locator('.tabbar [data-go="labs"]').click()
+    page.wait_for_selector(".labs-screen")
+    assert page.evaluate("window.scrollY") == 0
+    assert p.errors == []

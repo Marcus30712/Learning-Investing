@@ -33,11 +33,18 @@ export function tabList(features) {
   return ["home", f.labs === true ? "labs" : null, f.glossary === true ? "glossary" : null, "settings"].filter(Boolean);
 }
 
-export function tabBar(active, go, features) {
+/** 맨 위로 부드럽게(움직임 줄이기를 켠 사람은 바로) */
+export function scrollTop(win = window) {
+  const reduce = win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  win.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+
+/** 아래 탭 줄. 보고 있는 탭을 다시 누르면 onReselect(기본: 맨 위로) */
+export function tabBar(active, go, features, onReselect = () => scrollTop()) {
   const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], glossary: [t`사전`, "dict"], settings: [t`설정`, "gear"] };
   const tabs = tabList(features).map((id) => [id, ...all[id]]);
   return el("nav", { class: "tabbar", "aria-label": t`화면 이동` }, tabs.map(([id, label, ic]) => el("button", {
     type: "button", class: `tab${id === active ? " on" : ""}`, data: { go: id }, "aria-current": id === active ? "page" : null,
-    onclick: () => { if (id !== active) go(id); },
+    onclick: () => { if (id !== active) go(id); else onReselect(); },
   }, icon(ic), el("span", null, label))));
 }
