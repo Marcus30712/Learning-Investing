@@ -350,3 +350,12 @@ def test_lab_ids_match_app():
     import re as _re
     js = _re.search(r"LAB_IDS = \[([^\]]*)\]", src).group(1)
     assert cp.LAB_IDS == _re.findall(r'"([a-z]+)"', js)
+
+
+def test_invest_pack_bans_every_guide_word():
+    """한여름 대사에서 막는 말(src/guide/banned.js)은 투자 팩 lint.banned에도 모두 있다"""
+    import re as _re
+    src = open(os.path.join(ROOT, "src", "guide", "banned.js"), encoding="utf-8").read()
+    words = _re.findall(r'"([^"]+)"', src.split("BANNED = [")[1].split("];")[0])
+    pack = json.load(open(os.path.join(ROOT, "data", "packs", "invest", "pack.json"), encoding="utf-8"))
+    assert words and set(words) <= set(pack["lint"]["banned"])
