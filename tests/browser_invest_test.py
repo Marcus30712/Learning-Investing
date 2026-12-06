@@ -158,7 +158,17 @@ def test_glossary_tab_search(open_page, invest_url):
     expect(first.locator(".gl-term")).to_have_text("ETF")
     first.locator("button").click()
     expect(first.locator(".gl-def")).to_contain_text("거래소")
-    expect(first.locator(".gl-def")).to_contain_text("관련 레슨: 2-3")
+    expect(first.locator(".gl-def")).to_contain_text("관련 레슨: 2-3 ETF와 분산 투자")
+    btn = first.locator("button")
+    assert btn.get_attribute("aria-expanded") == "true"
+    def_id = btn.get_attribute("aria-controls")
+    assert def_id and first.locator(f"#{def_id}").count() == 1, "단추와 뜻 칸이 aria-controls로 이어져야 해요"
+    fits(page, "사전 펼친 낱말")
+    page.locator("#gl-q").fill("")
+    page.locator(".gl-item").last.locator("button").click()
+    expect(page.locator(".gl-item").last.locator(".gl-def")).to_be_visible()
+    fits(page, "사전 마지막 낱말 펼침")
+    clear_of_tabbar(page, ".gl-item", "사전 마지막 낱말 펼침")
     page.locator("#gl-q").fill("zzzz없는말")
     expect(page.locator(".glossary-screen")).to_contain_text("찾는 낱말이 없어요")
     fits(page, "사전 결과 없음")

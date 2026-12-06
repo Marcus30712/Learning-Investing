@@ -29,6 +29,11 @@
    "id": 1,
    "title": "왜 투자하나",
    "file": "ch1.json"
+  },
+  {
+   "id": 2,
+   "title": "무엇을 사나",
+   "file": "ch2.json"
   }
  ]
 }
