@@ -2,7 +2,7 @@
 import { el } from "../ui/dom.js";
 
 export const FACES = ["base", "joy", "confident", "think", "surprise", "worry", "angry", "tired", "fired"];
-export const SITUATIONS = ["morning", "afternoon", "evening", "lessonStart", "correct", "wrong", "lessonEnd", "streakBroken", "labIntro", "intro"];
+export const SITUATIONS = ["morning", "afternoon", "evening", "lessonStart", "correct", "wrong", "lessonEnd", "streakBroken", "labIntro", "intro", "glossaryIntro"];
 
 let on = false;
 let lines = null;

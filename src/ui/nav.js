@@ -29,11 +29,12 @@ export function statusBar(save, today) {
 
 /** 아래 탭 목록. 실험실이 켜져 있으면 가운데에 */
 export function tabList(features) {
-  return features && features.labs === true ? ["home", "labs", "settings"] : ["home", "settings"];
+  const f = features || {};
+  return ["home", f.labs === true ? "labs" : null, f.glossary === true ? "glossary" : null, "settings"].filter(Boolean);
 }
 
 export function tabBar(active, go, features) {
-  const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], settings: [t`설정`, "gear"] };
+  const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], glossary: [t`사전`, "dict"], settings: [t`설정`, "gear"] };
   const tabs = tabList(features).map((id) => [id, ...all[id]]);
   return el("nav", { class: "tabbar", "aria-label": t`화면 이동` }, tabs.map(([id, label, ic]) => el("button", {
     type: "button", class: `tab${id === active ? " on" : ""}`, data: { go: id }, "aria-current": id === active ? "page" : null,

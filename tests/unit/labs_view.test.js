@@ -12,6 +12,8 @@ test("탭: 실험실이 켜지면 학습·실험실·설정, 꺼지면 학습·�
   assert.deepEqual(tabList({ labs: true }), ["home", "labs", "settings"]);
   assert.deepEqual(tabList({ labs: false }), ["home", "settings"]);
   assert.deepEqual(tabList(undefined), ["home", "settings"]);
+  assert.deepEqual(tabList({ labs: true, glossary: true }), ["home", "labs", "glossary", "settings"]);
+  assert.deepEqual(tabList({ labs: false, glossary: true }), ["home", "glossary", "settings"]);
 });
 
 test("실험실은 정확히 6개", () => {

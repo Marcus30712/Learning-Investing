@@ -134,3 +134,21 @@ def test_intro_once_and_in_settings(open_page, invest_url):
     page.wait_for_selector(".settings-screen")
     expect(page.locator(".settings-screen")).to_contain_text(DISCLAIMER)
     assert p.errors == []
+
+
+def test_glossary_tab_search(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator('[data-go="glossary"]').click()
+    page.wait_for_selector(".glossary-screen")
+    fits(page, "사전")
+    page.locator("#gl-q").fill("etf")
+    first = page.locator(".gl-item").first
+    expect(first.locator(".gl-term")).to_have_text("ETF")
+    first.locator("button").click()
+    expect(first.locator(".gl-def")).to_contain_text("거래소")
+    expect(first.locator(".gl-def")).to_contain_text("관련 레슨: 2-3")
+    page.locator("#gl-q").fill("zzzz없는말")
+    expect(page.locator(".glossary-screen")).to_contain_text("찾는 낱말이 없어요")
+    fits(page, "사전 결과 없음")
+    assert p.errors == []

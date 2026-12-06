@@ -361,3 +361,12 @@ button { cursor: pointer; }
 .guide.small .guide-say { font-size: .9rem; padding: 6px 10px; }
 .disclaimer { font-weight: 700; margin: 0; }
 .intro-card .guide { margin-bottom: 10px; }
+/* 용어 사전 */
+#gl-q { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; margin-bottom: 10px; }
+.gl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.gl-item { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+.gl-btn { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; width: 100%; text-align: left; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.gl-btn small { min-width: 0; overflow-wrap: anywhere; }
+.gl-def { padding: 0 12px 10px; }
+.gl-def p { margin: 4px 0; overflow-wrap: anywhere; }
+.gl-empty { padding: 12px; }
