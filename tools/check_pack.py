@@ -20,7 +20,7 @@ ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"]
 SPEAK_MODES = ["interview", "customer", "explain"]
 ASOF_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa"]
-TEXT_KEYS = ("say", "q", "text", "customer", "explain", "options", "model", "chips", "lines")
+TEXT_KEYS = ("say", "q", "text", "customer", "explain", "options", "model", "chips", "lines", "pairs", "keys")
 PACK_REQUIRED = ["id", "name", "role", "summary", "lang", "version", "focus", "sources", "chapters"]
 MIN_ITEMS, MAX_ITEMS = 6, 10
 MIN_SPEAK_PER_CHAPTER = 2
@@ -148,7 +148,11 @@ def _texts(obj):
         if isinstance(v, str):
             out.append(v)
         elif isinstance(v, list):
-            out += [x for x in v if isinstance(x, str)]
+            for x in v:
+                if isinstance(x, str):
+                    out.append(x)
+                elif isinstance(x, list):
+                    out += [y for y in x if isinstance(y, str)]
     return " ".join(out)
 
 
@@ -182,6 +186,11 @@ def _lesson_errors(lesson, source_ids, lint=None):
     for key in ("id", "title", "goal"):
         if not _str(lesson.get(key)):
             errs.append(f"{key} 칸이 없어요")
+    errs += asof_errors(lesson)
+    head = {"asOf": lesson["asOf"]} if "asOf" in lesson else {}
+    head["say"] = " ".join(x for x in [lesson.get("title"), lesson.get("goal")] + list(lesson.get("summary") or [])
+                           if isinstance(x, str))
+    errs += [f"제목·목표·요약: {e}" for e in lint_errors(head, lint)]
     if "lab" in lesson and lesson["lab"] not in LAB_IDS:
         errs.append(f"lab은 {', '.join(LAB_IDS)} 중 하나여야 해요")
     if not _strs(lesson.get("summary"), 1):

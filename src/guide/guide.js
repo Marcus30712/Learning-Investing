@@ -1,4 +1,4 @@
-// 안내 캐릭터 한여름: 상황 → 표정 + 대사 하나. 그림은 art/hanyeoreum/<표정>.webp
+// 안내 캐릭터 한여름: 상황 → 표정 + 대사 하나. 그림은 art/hanyeoreum/<표정>.webp, 대사는 src/guide/lines.json
 import { el } from "../ui/dom.js";
 
 export const FACES = ["base", "joy", "confident", "think", "surprise", "worry", "angry", "tired", "fired"];
@@ -20,6 +20,12 @@ export function pickLine(data, situation, rand = Math.random) {
 /** 시간대 인사 */
 export function timeSituation(hour) {
   return hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+}
+
+/** 홈 인사 상황: 연속 기록이 있다가 끊긴 사람만 streakBroken, 나머지는 시간대 인사 */
+export function homeSituation(save, hour) {
+  const st = (save && save.streak) || {};
+  return st.days === 0 && st.best > 0 ? "streakBroken" : timeSituation(hour);
 }
 
 /** 말풍선(꺼져 있거나 대사가 없으면 null) */

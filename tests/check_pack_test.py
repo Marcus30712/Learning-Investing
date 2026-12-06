@@ -359,3 +359,23 @@ def test_invest_pack_bans_every_guide_word():
     words = _re.findall(r'"([^"]+)"', src.split("BANNED = [")[1].split("];")[0])
     pack = json.load(open(os.path.join(ROOT, "data", "packs", "invest", "pack.json"), encoding="utf-8"))
     assert words and set(words) <= set(pack["lint"]["banned"])
+
+
+def test_lint_checks_summary_and_lesson_asof(tmp_path):
+    """요약(summary)·짝(pairs)·핵심(keys)도 점검하고, 레슨의 asOf가 요약의 기준일이 된다"""
+    lesson = good_lesson(lid="1-3")
+    lesson["summary"] = ["비과세 한도는 200만 원이에요"]
+    e = errs(write_pack(tmp_path, [lesson], pack_over=LINT))
+    assert "asOf" in e and "요약" in e
+    t2 = tmp_path / "b"; t2.mkdir()
+    lesson["asOf"] = "2026-12"
+    assert not errs(write_pack(t2, [lesson], pack_over=LINT))
+    t3 = tmp_path / "c"; t3.mkdir()
+    m = mk("match", q="q", pairs=[["무조건", "a"], ["b", "c"]])
+    assert "무조건" in errs(write_pack(t3, lesson_with(m), pack_over=LINT))
+
+
+def test_invest_pack_dates_rule_words():
+    """투자 팩의 기준일 낱말에 법인세·감면·위험자산이 들어 있다"""
+    pack = json.load(open(os.path.join(ROOT, "data", "packs", "invest", "pack.json"), encoding="utf-8"))
+    assert {"법인세", "감면", "위험자산"} <= set(pack["lint"]["dateWords"])

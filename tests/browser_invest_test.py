@@ -85,6 +85,7 @@ def test_lesson_end_opens_its_lab(open_page, invest_url):
     page = p.page
     page.locator("#now-start").click()
     play(page, load_lesson(INVEST, "mini-co", "1-1"))
+    expect(page.locator(".done-screen .asof-line")).to_have_text("2026년 12월 기준")
     page.locator("#try-lab").click()
     page.wait_for_selector('.lab-screen[data-lab="recovery"]')
     assert p.errors == []

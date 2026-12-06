@@ -1,5 +1,6 @@
 // 레슨·복습 끝: 얻은 XP, 연속 기록, 첫 시도 정답률, 레벨업, 끝낸 퀘스트·상자, 새 배지, 오늘 배운 것
 import { say } from "../guide/guide.js";
+import { asOfLine } from "../core/asof.js";
 import { el, mount, icon } from "./dom.js";
 import { levelName } from "./nav.js";
 import { hintKindHere, openInstallSheet } from "./installsheet.js";
@@ -39,7 +40,8 @@ export function render(root, app, params = {}) {
       el("ul", { class: "tiles", "aria-label": t`받은 보상` }, tiles),
       !review && params.perfect ? el("p", { class: "perk" }, icon("star"), el("span", null, t`실수 없이 끝냈어요`)) : null,
       lesson && lesson.summary && lesson.summary.length
-        ? el("section", { class: "panel summary" }, el("h2", null, t`오늘 배운 것`), el("ol", null, lesson.summary.map((s) => el("li", null, s))))
+        ? el("section", { class: "panel summary" }, el("h2", null, t`오늘 배운 것`), el("ol", null, lesson.summary.map((s) => el("li", null, s))),
+          asOfLine(lesson.asOf) ? el("p", { class: "asof-line" }, asOfLine(lesson.asOf)) : null)
         : null,
       !review && lesson && lesson.lab && app.cfg.features.labs
         ? el("button", { type: "button", class: "btn ghost wide", id: "try-lab", onclick: () => app.show("labs", { lab: lesson.lab }) }, icon("flask"), t`실험실에서 해 보기`)

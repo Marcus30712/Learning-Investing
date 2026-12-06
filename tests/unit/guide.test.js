@@ -35,3 +35,10 @@ test("lines.json: 쓰지 않는 말이 없다", () => {
   const all = JSON.stringify(LINES);
   for (const w of BANNED) assert.ok(!all.includes(w), w);
 });
+
+test("homeSituation: 기록이 한 번도 없던 사람에게는 '끊겼어요' 인사를 하지 않는다", async () => {
+  const { homeSituation } = await import("../../src/guide/guide.js");
+  assert.equal(homeSituation({ xp: 15, streak: { days: 0, best: 0 } }, 9), "morning");
+  assert.equal(homeSituation({ xp: 80, streak: { days: 0, best: 3 } }, 9), "streakBroken");
+  assert.equal(homeSituation({ xp: 80, streak: { days: 2, best: 3 } }, 20), "evening");
+});
