@@ -43,3 +43,10 @@ test("사전 데이터: 쓰지 않는 말이 없고, 세금·한도 숫자에는
     if (/\d/.test(text) && [...PACK.lint.dateWords, "세금", "과세"].some((w) => text.includes(w))) assert.equal(t.asOf, "2026-12", t.term);
   }
 });
+
+test("사전 데이터: 6~9장(돈 관리·신용·월급과 세금·금융사기)마다 관련 낱말이 3개 이상 있다", () => {
+  for (const ch of ["6", "7", "8", "9"]) {
+    const n = TERMS.filter((t) => t.lesson.startsWith(`${ch}-`)).length;
+    assert.ok(n >= 3, `${ch}장 낱말 ${n}개`);
+  }
+});

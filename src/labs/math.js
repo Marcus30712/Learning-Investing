@@ -86,3 +86,24 @@ export function pensionCredit({ salary, pension, irp, rates }) {
   const rate = s <= num(rates.pensionSalaryLine) ? num(rates.pensionRateLow) : num(rates.pensionRateHigh);
   return { eligible: won(eligible), rate, refund: won(eligible * rate), excess: won(p + i - eligible) };
 }
+
+/** 목표 금액 모으기: 매달 같은 돈을 넣고 달마다 복리(연 수익률/12)로 불어날 때 매달 넣을 돈 */
+export function goalSaving({ target, months, annualRate }) {
+  const n = Math.max(1, Math.round(months));
+  const r = annualRate / 12;
+  const monthly = r === 0 ? target / n : (target * r) / ((1 + r) ** n - 1);
+  const principal = monthly * n;
+  return { monthly, principal, gain: target - principal };
+}
+
+/** 상환 방식 비교(달마다 갚음): 원리금균등, 원금균등, 만기일시. first는 첫 달 낼 돈, interest는 총이자 */
+export function repayCompare({ principal, annualRate, years }) {
+  const n = Math.max(1, Math.round(years * 12));
+  const r = annualRate / 12;
+  const equalPay = r === 0 ? principal / n : (principal * r) / (1 - (1 + r) ** -n);
+  return {
+    equal: { first: equalPay, interest: equalPay * n - principal },
+    principalEven: { first: principal / n + principal * r, interest: (principal * r * (n + 1)) / 2 },
+    bullet: { first: principal * r, interest: principal * r * n },
+  };
+}

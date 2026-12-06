@@ -11,9 +11,9 @@ A mobile learning web app that teaches investing basics to busy office workers i
 
 > This app is for learning only. It is not investment advice; you are responsible for your own investment results.
 
-- 5 chapters, 29 lessons: why invest, what to buy (indexes, ETFs, sectors, taxes, currency), how to buy (dollar-cost averaging, staying calm, leveraged ETF risk), where to hold it (ISA, retirement and pension accounts, parking accounts), and building cash flow (dividends, buybacks, REITs, covered calls, bonds, retirement withdrawals).
-- 6 labs with sliders: compounding, DCA vs lump sum, leveraged ETF decay, loss recovery, ISA vs taxable account tax, pension tax credit.
-- A searchable glossary tab with 48 terms.
+- 9 chapters, 49 lessons: why invest, what to buy (indexes, ETFs, sectors, taxes, currency), how to buy (dollar-cost averaging, staying calm, leveraged ETF risk), where to hold it (ISA, retirement and pension accounts, parking accounts), and building cash flow (dividends, buybacks, REITs, covered calls, bonds, retirement withdrawals), plus money basics (goals, net worth, budgeting, emergency funds), credit and loans (credit scores, repayment methods, debt adjustment, illegal debt collection), pay, tax and insurance (social insurance, year-end tax settlement, insurance basics, consumer rights), and fraud prevention (phishing, app-install requests, stock chat rooms, fake coins, what to do right away).
+- 8 labs with sliders: compounding, DCA vs lump sum, leveraged ETF decay, loss recovery, ISA vs taxable account tax, pension tax credit, savings goal, loan repayment methods.
+- A searchable glossary tab with 74 terms.
 - Tax and limit figures are marked "as of December 2026".
 
 Preview: `npm ci && python3 tools/dev.py`, then open http://127.0.0.1:8765/.

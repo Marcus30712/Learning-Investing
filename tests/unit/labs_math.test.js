@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare } from "../../src/labs/math.js";
+import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare, goalSaving, repayCompare } from "../../src/labs/math.js";
 import { PRICE_PATHS } from "../../src/labs/paths.js";
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -103,4 +103,38 @@ test("pensionCredit: 연금저축 600만 원, 합계 900만 원, 5,500만 원 �
   assert.deepEqual(pensionCredit({ salary: 30_000_000, pension: 0, irp: 0, rates: R }), { eligible: 0, rate: 0.165, refund: 0, excess: 0 });
   const bad = pensionCredit({ salary: NaN, pension: -5, irp: Infinity, rates: R });
   assert.ok(Object.values(bad).every((v) => Number.isFinite(v) && v >= 0));
+});
+
+test("goalSaving: 수익률 0이면 목표를 개월 수로 나눈다", () => {
+  const r = goalSaving({ target: 1_200_000, months: 12, annualRate: 0 });
+  near(r.monthly, 100_000);
+  near(r.principal, 1_200_000);
+  near(r.gain, 0);
+});
+
+test("goalSaving: 연 6%·24개월·1천만 원이면 매달 = 목표×r/((1+r)^n−1), 불어난 돈 > 0", () => {
+  const r = goalSaving({ target: 10_000_000, months: 24, annualRate: 0.06 });
+  const want = 10_000_000 * 0.005 / (1.005 ** 24 - 1);
+  near(r.monthly, want, 1);
+  near(r.principal, r.monthly * 24, 1e-6);
+  near(r.gain, 10_000_000 - r.principal, 1e-6);
+  assert.ok(r.gain > 0 && r.monthly < 10_000_000 / 24);
+});
+
+test("repayCompare: 1,200만 원·연 6%·1년 → 만기일시 72만, 원금균등 39만, 원리금균등은 그 사이", () => {
+  const r = repayCompare({ principal: 12_000_000, annualRate: 0.06, years: 1 });
+  near(r.bullet.interest, 720_000, 1e-6);
+  near(r.principalEven.interest, 390_000, 1e-6);
+  near(r.equal.interest, 393_566, 1); // 1,032,797.16원 × 12 − 1,200만
+  assert.ok(r.principalEven.interest < r.equal.interest && r.equal.interest < r.bullet.interest);
+  near(r.bullet.first, 60_000, 1e-6);            // 첫 달엔 이자만
+  near(r.principalEven.first, 1_000_000 + 60_000, 1e-6);
+  near(r.equal.first, 12_000_000 * 0.005 / (1 - 1.005 ** -12), 1e-6);
+});
+
+test("repayCompare: 금리 0이면 이자 0, 원리금균등 첫 달 = 원금/개월", () => {
+  const r = repayCompare({ principal: 3_600_000, annualRate: 0, years: 3 });
+  for (const k of ["equal", "principalEven", "bullet"]) near(r[k].interest, 0);
+  near(r.equal.first, 100_000);
+  assert.ok(finiteDeep(r.equal) && finiteDeep(r.bullet));
 });

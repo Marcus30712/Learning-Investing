@@ -191,6 +191,108 @@
    "title": "William P. Bengen, Determining Withdrawal Rates Using Historical Data (1994)",
    "kind": "web",
    "url": "https://www.financialplanningassociation.org/sites/default/files/2021-05/It%20Was%2020%20Years%20Ago%20Today.pdf"
+  },
+  {
+   "id": "kihasa-nps-2026",
+   "title": "한국보건사회연구원, 보건복지 소식 광장 (2026년부터 달라지는 국민연금 제도)",
+   "kind": "web",
+   "url": "https://www.kihasa.re.kr/api/kihasa/file/download?seq=32686"
+  },
+  {
+   "id": "nhis-2026",
+   "title": "국민건강보험공단, 2026년 달라지는 건강·장기요양제도 안내",
+   "kind": "web",
+   "url": "https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html"
+  },
+  {
+   "id": "law-card",
+   "title": "조세특례제한법 제126조의2 (신용카드 등 사용금액에 대한 소득공제)",
+   "kind": "web",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제126조의2"
+  },
+  {
+   "id": "easylaw-withdraw",
+   "title": "찾기쉬운 생활법령정보, 청약의 철회 (금융소비자보호법 제46조)",
+   "kind": "web",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1771/1-2-1-3/parsed/content.view.html"
+  },
+  {
+   "id": "easylaw-cancel",
+   "title": "찾기쉬운 생활법령정보, 위법계약의 해지 (금융소비자보호법 제47조)",
+   "kind": "web",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1771/1-2-2-4/parsed/content.view.html"
+  },
+  {
+   "id": "fsc-fcpa",
+   "title": "금융위원회, 금융소비자보호법 시행 후 판매자·소비자가 알아야 할 중요사항",
+   "kind": "web",
+   "url": "https://fsc.go.kr/no010101/75631"
+  },
+  {
+   "id": "fsc-ccrs",
+   "title": "금융위원회, 채무고민 이제 신용회복위원회(☎1600-5500)와 함께하세요",
+   "kind": "web",
+   "url": "https://fsc.go.kr/no010101/73873"
+  },
+  {
+   "id": "ccrs",
+   "title": "신용회복위원회, 채무조정 제도 안내",
+   "kind": "web",
+   "url": "https://www.ccrs.or.kr"
+  },
+  {
+   "id": "kr-debtor-agent",
+   "title": "대한민국 정책브리핑, 채무자대리인 및 소송변호사 무료지원",
+   "kind": "web",
+   "url": "https://www.korea.kr/news/customizedNewsView.do?newsId=148913287"
+  },
+  {
+   "id": "kr-phishing",
+   "title": "대한민국 정책브리핑, 보이스피싱 대처요령",
+   "kind": "web",
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148922924"
+  },
+  {
+   "id": "kr-phishing-2",
+   "title": "대한민국 정책브리핑, 금융사기 수법과 대응",
+   "kind": "web",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148917729"
+  },
+  {
+   "id": "fss-app-alert",
+   "title": "금융감독원 소비자경보, 카드 배송 사칭·원격제어앱 주의 (보험사 게시본)",
+   "kind": "web",
+   "url": "https://www.samsungfire.com/download/consumer/ca_d84.pdf"
+  },
+  {
+   "id": "kr-advisory",
+   "title": "대한민국 정책브리핑, 주식 리딩방 불건전영업행위 주의",
+   "kind": "web",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148935062"
+  },
+  {
+   "id": "fsc-vasp",
+   "title": "금융위원회, 불법 가상자산 취급업자(미신고 사업자) 이용 주의",
+   "kind": "web",
+   "url": "https://www.fsc.go.kr/no010101/87177"
+  },
+  {
+   "id": "kcb-score",
+   "title": "KCB, 개인신용평가체계 공시",
+   "kind": "web",
+   "url": "https://www.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf"
+  },
+  {
+   "id": "easylaw-collect",
+   "title": "찾기쉬운 생활법령정보, 불법 채권추심행위의 금지 (채권추심법 제8조의2)",
+   "kind": "web",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/272/4-1-2-9/parsed/content.view.html"
+  },
+  {
+   "id": "easylaw-exposed",
+   "title": "찾기쉬운 생활법령정보, 개인정보노출자 사고 예방시스템",
+   "kind": "web",
+   "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1592/4-1-3-14/parsed/content.view.html"
   }
  ],
  "lint": {
@@ -232,7 +334,11 @@
    "감면",
    "위험자산",
    "공제",
-   "소득세"
+   "소득세",
+   "보험료율",
+   "최고금리",
+   "소득공제",
+   "요율"
   ]
  },
  "chapters": [
@@ -260,6 +366,26 @@
    "id": 5,
    "title": "현금 흐름 만들기",
    "file": "ch5.json"
+  },
+  {
+   "id": 6,
+   "title": "돈 관리 기초",
+   "file": "ch6.json"
+  },
+  {
+   "id": 7,
+   "title": "신용과 대출",
+   "file": "ch7.json"
+  },
+  {
+   "id": 8,
+   "title": "월급·세금·보험",
+   "file": "ch8.json"
+  },
+  {
+   "id": 9,
+   "title": "금융사기 막기",
+   "file": "ch9.json"
   }
  ]
 }

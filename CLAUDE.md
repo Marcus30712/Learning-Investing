@@ -12,7 +12,7 @@
 - **사실 확인**: 숫자와 제도는 공식 자료(법령, 금융위·금감원, 지수 회사, 운용사 공식 안내)로 확인하고, 확인하지 못한 숫자는 쓰지 않는다. 조사 기록은 `docs/research/`.
 - **출처**: 모든 카드·문제에 `src`를 단다(점검기 확인용). 앱 화면에서는 「근거 보기」가 꺼져 있다(`app.config.json`의 `features.sourceView: false`).
 - **말해 보기**: 장마다 `mode: "explain"`(동료에게 설명해 보기) 카드를 2개 이상 둔다. `model`은 글 하나, `keys`는 3개.
-- **실험실**: 레슨에 `"lab": "compound" | "dca" | "leverage" | "recovery" | "isa"`를 달면 끝 화면에 「실험실에서 해 보기」가 나온다. 세율·한도는 `src/labs/rates.json` 한 곳에 둔다.
+- **실험실**: 레슨에 `"lab": "compound" | "dca" | "leverage" | "recovery" | "isa" | "pension" | "goal" | "repay"`를 달면 끝 화면에 「실험실에서 해 보기」가 나온다. 세율·한도는 `src/labs/rates.json` 한 곳에 둔다.
 - **앱 표시 그림**: `app.config.json`의 `iconImage`(`art/<묶음>/<이름>.webp|png`)를 쓰면 화면 왼쪽 위 박스와 홈 화면 앱 아이콘이 그 그림이 된다(지금은 한여름 자신감 표정). 없으면 `iconText` 글자.
 - **켜기·끄기**: `app.config.json`의 `features`(guide, labs, explain, sourceView, intro)로 새 기능을 켜고 끈다. 모두 끄면 템플릿과 같다.
 - **커밋·푸시**: 사용자가 선택 질문 창에서 허락할 때만 한다.

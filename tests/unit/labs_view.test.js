@@ -16,8 +16,8 @@ test("탭: 실험실이 켜지면 학습·실험실·설정, 꺼지면 학습·�
   assert.deepEqual(tabList({ labs: false, glossary: true }), ["home", "glossary", "settings"]);
 });
 
-test("실험실은 정확히 6개", () => {
-  assert.deepEqual(LAB_IDS, ["compound", "dca", "leverage", "recovery", "isa", "pension"]);
+test("실험실은 정확히 8개", () => {
+  assert.deepEqual(LAB_IDS, ["compound", "dca", "leverage", "recovery", "isa", "pension", "goal", "repay"]);
   for (const id of LAB_IDS) {
     const d = LAB_DEFS[id];
     assert.ok(d.title && d.desc, id);
@@ -78,4 +78,22 @@ test("연금 실험실: 기본값(총급여 4,500만, 연금저축 400만, IRP 2
 test("연금 실험실: 두 슬라이더를 끝까지 올려도 연금계좌 연 납입 한도(합계 1,800만 원)를 넘지 않는다", () => {
   const max = Object.fromEntries(LAB_DEFS.pension.inputs.map((i) => [i.key, i.max]));
   assert.ok(max.pension + max.irp <= 18_000_000, String(max.pension + max.irp));
+});
+
+test("목표 금액 실험실: 1,200만 원·12개월·수익률 0%면 매달 1,000,000원", () => {
+  const r = labResult("goal", { target: 12_000_000, months: 12, rate: 0 }, RATES);
+  const v = Object.fromEntries(r.lines.map((l) => [l.label, l.value]));
+  assert.equal(v["매달 모을 돈"], "1,000,000원");
+  assert.equal(v["불어난 돈"], "0원");
+  assert.ok(r.note);
+});
+
+test("상환 방식 실험실: 세 방식의 총이자가 나오고 원금균등 < 원리금균등 < 만기일시", () => {
+  const r = labResult("repay", { principal: 12_000_000, rate: 6, years: 1 }, RATES);
+  const v = Object.fromEntries(r.lines.map((l) => [l.label, l.value]));
+  assert.equal(v["만기일시 총이자"], "720,000원");
+  assert.equal(v["원금균등 총이자"], "390,000원");
+  assert.equal(v["원리금균등 총이자"], "393,566원");
+  assert.deepEqual(r.series.map((x) => x.label), ["원리금균등", "원금균등", "만기일시"]);
+  assert.match(r.note, /예시/);
 });
