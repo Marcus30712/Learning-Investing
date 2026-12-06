@@ -76,3 +76,13 @@ export function taxCompare({ profit, loss, seomin, rates }) {
     isa: won(Math.max(0, p - l - free) * num(rates.isaRate)),
   };
 }
+
+/** 연금저축·IRP 세액공제: 연금저축은 pensionCap까지, 둘을 합쳐 pensionTotalCap까지. 총급여가 pensionSalaryLine 이하면 pensionRateLow(16.5%), 넘으면 pensionRateHigh(13.2%) */
+export function pensionCredit({ salary, pension, irp, rates }) {
+  const s = Math.max(0, num(salary));
+  const p = Math.max(0, num(pension));
+  const i = Math.max(0, num(irp));
+  const eligible = Math.min(Math.min(p, num(rates.pensionCap)) + i, num(rates.pensionTotalCap));
+  const rate = s <= num(rates.pensionSalaryLine) ? num(rates.pensionRateLow) : num(rates.pensionRateHigh);
+  return { eligible: won(eligible), rate, refund: won(eligible * rate), excess: won(p + i - eligible) };
+}

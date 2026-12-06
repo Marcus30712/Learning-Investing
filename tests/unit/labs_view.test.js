@@ -4,17 +4,20 @@ import assert from "node:assert/strict";
 import { LAB_IDS, LAB_DEFS, defaults, labResult } from "../../src/labs/view.js";
 import { tabList } from "../../src/ui/nav.js";
 
-const RATES = { asOf: "2026-12", checked: true, generalRate: 0.154, isaRate: 0.099, isaFree: 2_000_000, isaFreeSeomin: 4_000_000, sources: [] };
+const RATES = { asOf: "2026-12", checked: true, generalRate: 0.154, isaRate: 0.099, isaFree: 2_000_000, isaFreeSeomin: 4_000_000,
+  pensionCap: 6_000_000, pensionTotalCap: 9_000_000, pensionRateLow: 0.165, pensionRateHigh: 0.132, pensionSalaryLine: 55_000_000, sources: [] };
 const BAD = /NaN|Infinity|undefined|-\d|-₩/;
 
 test("탭: 실험실이 켜지면 학습·실험실·설정, 꺼지면 학습·설정", () => {
   assert.deepEqual(tabList({ labs: true }), ["home", "labs", "settings"]);
   assert.deepEqual(tabList({ labs: false }), ["home", "settings"]);
   assert.deepEqual(tabList(undefined), ["home", "settings"]);
+  assert.deepEqual(tabList({ labs: true, glossary: true }), ["home", "labs", "glossary", "settings"]);
+  assert.deepEqual(tabList({ labs: false, glossary: true }), ["home", "glossary", "settings"]);
 });
 
-test("실험실은 정확히 5개", () => {
-  assert.deepEqual(LAB_IDS, ["compound", "dca", "leverage", "recovery", "isa"]);
+test("실험실은 정확히 6개", () => {
+  assert.deepEqual(LAB_IDS, ["compound", "dca", "leverage", "recovery", "isa", "pension"]);
   for (const id of LAB_IDS) {
     const d = LAB_DEFS[id];
     assert.ok(d.title && d.desc, id);
@@ -59,4 +62,20 @@ test("세금 실험실: 5백만 원 이익·2백만 원 손실이면 일반 770,
 
 test("시작 값은 예시 값 표시가 있다", () => {
   for (const id of LAB_IDS) assert.equal(LAB_DEFS[id].exampleNote, "시작 값은 예시 값이에요", id);
+});
+
+test("연금 실험실: 기본값(총급여 4,500만, 연금저축 400만, IRP 200만)이면 최대 990,000원, 기준일", () => {
+  const r = labResult("pension", defaults("pension"), RATES);
+  const v = Object.fromEntries(r.lines.map((l) => [l.label, l.value]));
+  assert.equal(v["돌려받는 세금(최대)"], "990,000원");
+  assert.equal(v["공제 대상 금액"], "6,000,000원");
+  assert.equal(v["공제율"], "16.5%");
+  assert.equal(v["공제받지 못하는 금액"], "0원");
+  assert.equal(r.asOf, "2026년 12월 기준");
+  assert.match(r.note, /결정세액/);
+});
+
+test("연금 실험실: 두 슬라이더를 끝까지 올려도 연금계좌 연 납입 한도(합계 1,800만 원)를 넘지 않는다", () => {
+  const max = Object.fromEntries(LAB_DEFS.pension.inputs.map((i) => [i.key, i.max]));
+  assert.ok(max.pension + max.irp <= 18_000_000, String(max.pension + max.irp));
 });

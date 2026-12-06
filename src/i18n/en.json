@@ -162,7 +162,11 @@
   "모범 설명": "Model explanation",
   "실험실": "Labs",
   "실험실에서 해 보기": "Try it in the lab",
-  "뒤로": "Back"
+  "뒤로": "Back",
+  "사전": "Glossary",
+  "찾는 낱말이 없어요": "No matching term",
+  "낱말 찾기": "Search terms",
+  "관련 레슨": "Related lesson"
  },
  "data": {
   "level.title.1": "New investor",
