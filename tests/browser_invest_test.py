@@ -202,3 +202,25 @@ def test_settings_update_button(open_page, invest_url):
     btn.click()
     expect(page.locator("#toasts .toast").last).to_contain_text("확인할 수 없어요")
     assert p.errors == []
+
+
+def test_home_language_dropdown(open_page, invest_url):
+    """홈 오른쪽 위 언어 내림 상자: 영어로 바꾸면 화면 문구가 바뀌고 저장되며, 좁은 화면에서도 넘치지 않는다"""
+    p = open_home(open_page, invest_url)
+    page = p.page
+    sel = page.locator("header.top #home-lang")
+    expect(sel).to_be_visible()
+    expect(sel).to_have_value("ko")
+    sel.select_option("en")
+    page.wait_for_selector(".home-screen")
+    expect(page.locator("header.top #home-lang")).to_have_value("en")
+    expect(page.locator(".tabbar")).to_contain_text("Settings")
+    assert page.evaluate("document.documentElement.lang") == "en"
+    page.set_viewport_size({"width": 360, "height": 740})
+    box = page.locator("header.top #home-lang").bounding_box()
+    assert box["x"] + box["width"] <= 360
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
+    page.reload()
+    page.wait_for_selector(".home-screen")
+    expect(page.locator("header.top #home-lang")).to_have_value("en")
+    assert p.errors == []

@@ -1,12 +1,12 @@
 // 홈(학습 길): 상태 줄, 지금 할 레슨, 오늘 복습, 오늘의 퀘스트, 장·레슨 목록(잠금·새 내용 점), 배지
 import { say, homeSituation } from "../guide/guide.js";
-import { el, mount, icon, bar, dialog, toast } from "./dom.js";
+import { el, mount, icon, bar, dialog, toast, langSelect } from "./dom.js";
 import { statusBar, tabBar } from "./nav.js";
 import { curriculum, nextLesson } from "../pack/curriculum.js";
 import { dueToday } from "../lesson/review.js";
 import { QUESTS, CHEST_XP } from "../reward/quests.js";
 import { BADGES } from "../reward/badges.js";
-import { t, tx } from "../core/i18n.js";
+import { t, tx, lang } from "../core/i18n.js";
 import { appMark } from "./appmark.js";
 
 function header(app, pack) {
@@ -17,7 +17,8 @@ function header(app, pack) {
     many
       ? el("button", { type: "button", class: "pack-chip", id: "pack-chip", "aria-label": t`회사 바꾸기: ${pack.name}`, onclick: () => app.show("chooser") },
         name, icon("swap"))
-      : el("span", { class: "pack-chip static", id: "pack-chip" }, name));
+      : el("span", { class: "pack-chip static", id: "pack-chip" }, name),
+    app.cfg.features.homeLang ? el("div", { class: "top-end" }, langSelect(lang(), (l) => app.setLanguage(l), "home-lang")) : null);
 }
 
 function nowPanel(app, pack, curId) {

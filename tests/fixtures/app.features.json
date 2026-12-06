@@ -13,7 +13,8 @@
     "sourceView": false,
     "intro": true,
     "glossary": true,
-    "update": true
+    "update": true,
+    "homeLang": true
   },
   "iconImage": "art/hanyeoreum/confident.webp"
 }

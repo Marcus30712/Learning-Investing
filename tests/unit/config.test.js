@@ -52,7 +52,7 @@ test("app.config.json은 읽히고 id 모양이 맞다", () => {
 });
 
 test("features 기본값", () => {
-  assert.deepEqual(loadConfig({}).features, { guide: false, labs: false, explain: false, sourceView: true, intro: false, glossary: false, update: false });
+  assert.deepEqual(loadConfig({}).features, { guide: false, labs: false, explain: false, sourceView: true, intro: false, glossary: false, update: false, homeLang: false });
 });
 
 test("features 이상한 값은 기본값", () => {
