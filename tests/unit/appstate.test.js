@@ -110,3 +110,13 @@ test("startDay: 하루 시작 정리(연속 기록 끊김 확인 + 오늘 퀘스
   // 오늘 이미 정리된 저장은 퀘스트를 그대로 둔다
   assert.deepEqual(startDay(out, "2026-12-01").quests, out.quests);
 });
+
+test("startDay advances basket to yesterday", async () => {
+  const { newSave } = await import("../../src/save/save.js");
+  const s = newSave();
+  s.basket = { ...s.basket, putIn: 10, lastDay: "2026-12-01", firstDay: "2026-12-01", holdings: { ...s.basket.holdings, stock: 10 } };
+  const out = startDay(s, "2026-12-04");
+  assert.equal(out.basket.lastDay, "2026-12-03");
+  assert.equal(out.basket.history.length, 2);
+  assert.equal(out.xp, s.xp);
+});

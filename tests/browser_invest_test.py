@@ -8,7 +8,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from browser_test import ROOT, dev_server, fits, home_ready, load_lesson, play, pw, browser, open_page  # noqa: F401
+from browser_test import DAY1, DAY2, ROOT, dev_server, fits, home_ready, load_lesson, play, pw, browser, open_page  # noqa: F401
 
 INVEST = os.path.join(ROOT, "tests", "fixtures", "packs-invest")
 FEAT = os.path.join(ROOT, "tests", "fixtures", "app.features.json")
@@ -231,12 +231,71 @@ def _scroll_down(page):
     page.wait_for_function("window.scrollY > 100")
 
 
+def _give_xp(page, xp):
+    """저장에 XP를 넣고 다시 연다(바구니 시험용)"""
+    page.evaluate("""(xp) => { const k = 'invest-test.save'; const s = JSON.parse(localStorage.getItem(k));
+        s.xp = xp; localStorage.setItem(k, JSON.stringify(s)); }""", xp)
+    page.reload()
+    page.wait_for_selector("#app[aria-busy=false]")
+
+
+def _open_basket(page):
+    page.locator('.tabbar [data-go="basket"]').click()
+    page.wait_for_selector(".basket-screen")
+    if page.locator(".basket-intro").count():
+        page.locator(".basket-intro button").first.click()
+
+
+def test_basket_tab_visible(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    expect(page.locator(".tabbar [data-go]")).to_have_count(5)
+    _open_basket(page)
+    expect(page.locator(".basket-row")).to_have_count(4)
+    expect(page.locator(".basket-note")).to_contain_text("실제 시세가 아니에요")
+    expect(page.locator(".basket-screen .guide")).to_have_count(1)
+    assert not BAD.search(page.locator(".basket-screen").inner_text())
+    assert p.errors == []
+
+
+def test_basket_put_then_next_day_moves(open_page, invest_url):
+    p = open_page(invest_url, clock=DAY1)
+    page = p.page
+    close_intro(page)
+    home_ready(page)
+    _give_xp(page, 120)
+    _open_basket(page)
+    page.locator('.basket-row[data-basket="hot"] .basket-put').click()
+    page.locator('.modal button', has_text="100").click()
+    expect(page.locator("#basket-total")).to_have_text("100.0")
+    expect(page.locator(".statusbar .stat.xp b, .stat.xp b").first).to_have_text("120")
+    page.clock.set_fixed_time(DAY2 + (DAY2 - DAY1))  # 이틀 뒤: 하루치(12-02)가 움직인다
+    page.reload()
+    page.wait_for_selector("#app[aria-busy=false]")
+    _open_basket(page)
+    assert page.locator("#basket-total").inner_text().strip() != "100.0"
+    expect(page.locator(".basket-chart")).to_have_count(1)
+    assert p.errors == []
+
+
+def test_basket_tab_fits_320(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.set_viewport_size({"width": 320, "height": 640})
+    _open_basket(page)
+    over = page.evaluate("(() => { const b = document.querySelector('.tabbar'); return b.scrollWidth - b.clientWidth; })()")
+    assert over <= 1
+    fits(page, "바구니 320")
+    clear_of_tabbar(page, ".basket-row", "바구니")
+    assert p.errors == []
+
+
 def test_tab_again_scrolls_to_top(open_page, invest_url):
     """보고 있는 탭을 다시 누르면 맨 위로 올라간다(학습·실험실·사전·설정 모두)"""
     p = open_home(open_page, invest_url)
     page = p.page
     page.set_viewport_size({"width": 390, "height": 500})  # 짧은 화면이라 어느 탭이든 스크롤이 생긴다
-    for tab, screen in (("home", ".home-screen"), ("labs", ".labs-screen"), ("glossary", ".glossary-screen"), ("settings", ".settings-screen")):
+    for tab, screen in (("home", ".home-screen"), ("labs", ".labs-screen"), ("basket", ".basket-screen"), ("glossary", ".glossary-screen"), ("settings", ".settings-screen")):
         page.locator(f'.tabbar [data-go="{tab}"]').click()
         page.wait_for_selector(screen)
         _scroll_down(page)

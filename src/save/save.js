@@ -4,6 +4,8 @@
 import { newLevels, cleanLevels } from "../core/levels.js";
 import { isDate, DAILY_GOALS } from "../core/rules.js";
 import { normLang } from "../core/i18n.js";
+import { newBasket } from "../basket/basket.js";
+import { BASKET_IDS, HISTORY_MAX } from "../basket/market.js";
 
 export const SAVE_VER = 1;
 const BROKEN_SLOTS = 5; // .broken 다음 .broken.1 ~ .broken.5
@@ -21,6 +23,7 @@ export function newSave() {
     settings: { sound: true, dailyGoal: 20, lang: "ko", langChosen: false, seenIntro: false }, // seenIntro: 처음 안내를 닫았는지. langChosen: 언어 단추를 직접 눌렀는지(아니면 열 때마다 휴대폰 언어)
     currentPack: null, // 지금 고른 회사 id
     packs: {},         // { 회사 id: PackProgress }
+    basket: newBasket(), // 한여름의 바구니(features.basket). 넣은 XP는 돌아오지 않는다
   };
 }
 
@@ -123,6 +126,23 @@ function cleanPacks(raw) {
   return out;
 }
 
+const finNonNeg = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0);
+
+/** 바구니 칸 정리: 이상한 숫자는 0, 날짜 아닌 것은 null, 모르는 바구니는 버림 */
+export function cleanBasket(raw) {
+  const b = newBasket();
+  if (!isPlainObject(raw)) return b;
+  b.putIn = Math.floor(finNonNeg(raw.putIn));
+  b.fees = finNonNeg(raw.fees);
+  for (const k of ["lastDay", "firstDay", "lastMoveDay"]) b[k] = dateOrNull(raw[k]);
+  const h = isPlainObject(raw.holdings) ? raw.holdings : {};
+  for (const id of BASKET_IDS) b.holdings[id] = finNonNeg(h[id]);
+  b.history = (Array.isArray(raw.history) ? raw.history : [])
+    .filter((e) => Array.isArray(e) && isDate(e[0]) && typeof e[1] === "number" && Number.isFinite(e[1]) && e[1] >= 0)
+    .map((e) => [e[0], e[1]]).slice(-HISTORY_MAX);
+  return b;
+}
+
 // 값의 범위·종류를 맞춘다(타입은 fill에서 이미 맞춰져 있음).
 function clean(s) {
   s.xp = nonNegInt(s.xp);
@@ -147,6 +167,7 @@ function clean(s) {
   if (!DAILY_GOALS.includes(s.settings.dailyGoal)) s.settings.dailyGoal = 20;
   s.currentPack = typeof s.currentPack === "string" && !BAD_KEYS.has(s.currentPack) ? s.currentPack : null;
   s.packs = cleanPacks(s.packs);
+  s.basket = cleanBasket(s.basket);
   return s;
 }
 

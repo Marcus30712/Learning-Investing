@@ -30,7 +30,7 @@ export function statusBar(save, today) {
 /** 아래 탭 목록. 실험실이 켜져 있으면 가운데에 */
 export function tabList(features) {
   const f = features || {};
-  return ["home", f.labs === true ? "labs" : null, f.glossary === true ? "glossary" : null, "settings"].filter(Boolean);
+  return ["home", f.labs === true ? "labs" : null, f.basket === true ? "basket" : null, f.glossary === true ? "glossary" : null, "settings"].filter(Boolean);
 }
 
 /** 맨 위로 부드럽게(움직임 줄이기를 켠 사람은 바로) */
@@ -41,7 +41,7 @@ export function scrollTop(win = window) {
 
 /** 아래 탭 줄. 보고 있는 탭을 다시 누르면 onReselect(기본: 맨 위로) */
 export function tabBar(active, go, features, onReselect = () => scrollTop()) {
-  const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], glossary: [t`사전`, "dict"], settings: [t`설정`, "gear"] };
+  const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], basket: [t`바구니`, "basket"], glossary: [t`사전`, "dict"], settings: [t`설정`, "gear"] };
   const tabs = tabList(features).map((id) => [id, ...all[id]]);
   return el("nav", { class: "tabbar", "aria-label": t`화면 이동` }, tabs.map(([id, label, ic]) => el("button", {
     type: "button", class: `tab${id === active ? " on" : ""}`, data: { go: id }, "aria-current": id === active ? "page" : null,

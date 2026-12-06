@@ -1,3 +1,9 @@
+import { newBasket, summary } from "../basket/basket.js";
+import { BASKET_IDS } from "../basket/market.js";
+
+const basketOf = (s) => (s && s.basket) || newBasket();
+const holdOK = (s, ctx, n) => typeof ctx.today === "string" && basketOf(s).putIn > 0 && summary(basketOf(s), ctx.today).holdDays >= n;
+
 // 배지 판정. 새로 얻은 id만 돌려준다. 배지 id는 저장에 남으므로 바꾸지 않는다.
 export const BADGES = [
   { id: "first_lesson", name: "첫 레슨", desc: "첫 레슨을 끝내요" },
@@ -8,7 +14,17 @@ export const BADGES = [
   { id: "streak_7", name: "연속 7일", desc: "7일 연속으로 하루 목표를 채워요" },
   { id: "pack_complete", name: "과정 완주", desc: "모든 레슨을 끝내요" },
   { id: "second_pack", name: "두 번째 과정", desc: "두 번째 과정의 레슨을 끝내요" },
+  { id: "basket_first", name: "첫 바구니", desc: "바구니에 처음 XP를 넣어요", basket: true },
+  { id: "basket_spread", name: "나눠 담기", desc: "바구니 3개 이상에 각각 10% 넘게 담아요", basket: true },
+  { id: "basket_hold_30", name: "30일 들고 가기", desc: "옮기지 않고 30일 들고 가요", basket: true },
+  { id: "basket_hold_100", name: "100일 들고 가기", desc: "옮기지 않고 100일 들고 가요", basket: true },
 ];
+
+/** 이 앱에서 보이는 배지(바구니가 꺼져 있으면 바구니 배지를 뺀다) */
+export function visibleBadges(features) {
+  const on = !!(features && features.basket === true);
+  return BADGES.filter((b) => on || !b.basket);
+}
 
 const stat = (s, k) => (s.stats && Number(s.stats[k])) || 0;
 const doneOf = (s, packId) => {
@@ -37,6 +53,14 @@ export const RULES = {
     const n = counts && typeof ctx.packId === "string" && Object.hasOwn(counts, ctx.packId) ? counts[ctx.packId] : 0;
     return Number.isInteger(n) && n > 0 && new Set(doneOf(s, ctx.packId)).size >= n;
   },
+  basket_first: (s) => basketOf(s).putIn > 0,
+  basket_spread: (s) => {
+    const b = basketOf(s);
+    const sum = summary(b).total;
+    return sum > 0 && BASKET_IDS.filter((id) => (b.holdings[id] || 0) >= sum * 0.1).length >= 3;
+  },
+  basket_hold_30: (s, ctx) => holdOK(s, ctx, 30),
+  basket_hold_100: (s, ctx) => holdOK(s, ctx, 100),
   second_pack: (s) =>
     Object.values(s.packs || {}).filter((p) => p && Array.isArray(p.completed_lessons) && p.completed_lessons.length > 0).length >= 2,
 };

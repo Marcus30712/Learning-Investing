@@ -15,6 +15,7 @@
   "intro": true,
   "glossary": true,
   "update": true,
-  "homeLang": true
+  "homeLang": true,
+  "basket": true
  }
 }

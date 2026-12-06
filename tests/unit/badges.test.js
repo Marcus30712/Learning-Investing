@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BADGES, RULES, checkBadges } from "../../src/reward/badges.js";
+import { BADGES, RULES, checkBadges, visibleBadges } from "../../src/reward/badges.js";
 import { newSave, packProgress } from "../../src/save/save.js";
 
-const IDS = ["first_lesson", "first_perfect", "chapter1_done", "first_speak_full", "review_10", "streak_7", "pack_complete", "second_pack"];
+const IDS = ["first_lesson", "first_perfect", "chapter1_done", "first_speak_full", "review_10", "streak_7", "pack_complete", "second_pack", "basket_first", "basket_spread", "basket_hold_30", "basket_hold_100"];
 const ctx = (o = {}) => ({ packId: "a", lessonCountByPack: { a: 3, b: 2 }, chapter1LessonIds: ["1-1", "1-2"], ...o });
 const save = (fn) => { const s = newSave(); fn?.(s); return s; };
 
-test("배지 8개, 한국어 이름·설명, RULES와 같은 id", () => {
+test("배지 12개, 한국어 이름·설명, RULES와 같은 id", () => {
   assert.deepEqual(BADGES.map((b) => b.id), IDS);
   assert.deepEqual(Object.keys(RULES).sort(), [...IDS].sort());
   for (const b of BADGES) { assert.match(b.name, /[가-힣]/); assert.match(b.desc, /[가-힣]/); }
@@ -64,4 +64,33 @@ test("이미 가진 배지는 다시 돌려주지 않음", () => {
 test("배지 이름에 면접 준비용 낱말(회사)이 없다", async () => {
   const { BADGES } = await import("../../src/reward/badges.js");
   for (const b of BADGES) assert.doesNotMatch(`${b.name} ${b.desc}`, /회사|면접|지원자/, b.id);
+});
+
+const withBasket = (b) => save((s) => { s.basket = { ...s.basket, ...b, holdings: { ...s.basket.holdings, ...(b.holdings || {}) } }; });
+const T = "2026-12-07";
+
+test("basket_first: 처음 XP를 넣으면", () => {
+  assert.equal(RULES.basket_first(newSave(), {}), false);
+  assert.equal(RULES.basket_first(withBasket({ putIn: 10, holdings: { stock: 10 } }), {}), true);
+});
+
+test("basket_spread: 3개 이상이 각각 10% 이상", () => {
+  assert.equal(RULES.basket_spread(withBasket({ putIn: 100, holdings: { stock: 40, bond: 30, cash: 30 } }), {}), true);
+  assert.equal(RULES.basket_spread(withBasket({ putIn: 100, holdings: { stock: 85, bond: 10, cash: 5 } }), {}), false);
+  assert.equal(RULES.basket_spread(newSave(), {}), false);
+});
+
+test("basket_hold: 날 수와 옮기기", () => {
+  const b = withBasket({ putIn: 10, firstDay: "2026-11-01", holdings: { stock: 10 } });
+  assert.equal(RULES.basket_hold_30(b, { today: T }), true);
+  assert.equal(RULES.basket_hold_100(b, { today: T }), false);
+  assert.equal(RULES.basket_hold_30(b, {}), false);
+  const moved = withBasket({ putIn: 10, firstDay: "2026-01-01", lastMoveDay: "2026-12-01", holdings: { stock: 10 } });
+  assert.equal(RULES.basket_hold_30(moved, { today: T }), false);
+  assert.equal(RULES.basket_hold_100(withBasket({ putIn: 10, firstDay: "2026-01-01", holdings: { stock: 10 } }), { today: T }), true);
+});
+
+test("visibleBadges: 바구니가 꺼지면 바구니 배지를 숨긴다", () => {
+  assert.equal(visibleBadges({ basket: true }).length, 12);
+  assert.deepEqual(visibleBadges({}).map((b) => b.id), IDS.slice(0, 8));
 });

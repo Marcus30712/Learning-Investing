@@ -13,8 +13,9 @@
 - **출처**: 모든 카드·문제에 `src`를 단다(점검기 확인용). 앱 화면에서는 「근거 보기」가 꺼져 있다(`app.config.json`의 `features.sourceView: false`).
 - **말해 보기**: 장마다 `mode: "explain"`(동료에게 설명해 보기) 카드를 2개 이상 둔다. `model`은 글 하나, `keys`는 3개.
 - **실험실**: 레슨에 `"lab": "compound" | "dca" | "leverage" | "recovery" | "isa" | "pension" | "goal" | "repay"`를 달면 끝 화면에 「실험실에서 해 보기」가 나온다. 세율·한도는 `src/labs/rates.json` 한 곳에 둔다.
+- **바구니**: `features.basket`을 켜면 아래 탭 「바구니」가 생긴다. 공부해서 번 XP를 지어낸 바구니 4개(주식·채권·현금·화제 종목)에 넣고, 달력 하루마다 값이 움직인다. 넣은 XP는 돌아오지 않고 레벨은 그대로다. 흐름 숫자는 `src/basket/markets.json` 한 곳에 둔다. 실제 시세·상품 이름을 쓰지 않는다.
 - **앱 표시 그림**: `app.config.json`의 `iconImage`(`art/<묶음>/<이름>.webp|png`)를 쓰면 화면 왼쪽 위 박스와 홈 화면 앱 아이콘이 그 그림이 된다(지금은 한여름 자신감 표정). 없으면 `iconText` 글자.
-- **켜기·끄기**: `app.config.json`의 `features`(guide, labs, explain, sourceView, intro, glossary, update, homeLang)로 새 기능을 켜고 끈다. 모두 끄면 템플릿과 같다.
+- **켜기·끄기**: `app.config.json`의 `features`(guide, labs, explain, sourceView, intro, glossary, update, homeLang, basket)로 새 기능을 켜고 끈다. 모두 끄면 템플릿과 같다.
 - **커밋·푸시**: 사용자가 선택 질문 창에서 허락할 때만 한다.
 
 ---
