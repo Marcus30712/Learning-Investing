@@ -1,9 +1,9 @@
 // 실험실 5개의 입력(슬라이더·고르기) 정의와 결과 글. DOM 없이 쓰는 순수 부분.
-import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare } from "./math.js";
+import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare, pensionCredit } from "./math.js";
 import { PRICE_PATHS } from "./paths.js";
 import { asOfLine } from "../core/asof.js";
 
-export const LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa"];
+export const LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa", "pension"];
 
 const EXAMPLE = "시작 값은 예시 값이에요";
 const range = (key, label, min, max, step, value, unit) => ({ kind: "range", key, label, min, max, step, value, unit });
@@ -53,6 +53,16 @@ export const LAB_DEFS = {
       range("profit", "이익 난 금액", 0, 20000000, 500000, 5000000, "won"),
       range("loss", "손실 난 금액", 0, 10000000, 500000, 2000000, "won"),
       choice("seomin", "ISA 종류", [[false, "일반형"], [true, "서민형"]], false),
+    ],
+  },
+  pension: {
+    title: "연금 세액공제",
+    desc: "총급여와 연금저축·IRP에 넣을 돈을 바꿔 보며 연말정산 때 돌려받는 세금을 계산해요.",
+    exampleNote: EXAMPLE,
+    inputs: [
+      range("salary", "총급여(1년)", 20000000, 150000000, 5000000, 45000000, "won"),
+      range("pension", "연금저축에 넣을 돈", 0, 15000000, 500000, 4000000, "won"),
+      range("irp", "IRP에 넣을 돈", 0, 15000000, 500000, 2000000, "won"),
     ],
   },
 };
@@ -142,6 +152,21 @@ export function labResult(id, v, rates) {
       series: [{ label: "일반 계좌", values: [r.general] }, { label: "ISA", values: [r.isa] }],
       chart: "bars",
       note: rates && rates.checked ? "국내 상장 해외 지수 ETF처럼 매매 차익에 세금이 붙는 상품을 가정했어요." : "세율은 확인 중이에요.",
+      asOf: asOfLine(rates && rates.asOf),
+    };
+  }
+  if (id === "pension") {
+    const r = pensionCredit({ salary: v.salary, pension: v.pension, irp: v.irp, rates });
+    return {
+      lines: [
+        { label: "공제 대상 금액", value: won(r.eligible) },
+        { label: "공제율", value: `${(Math.max(0, r.rate) * 100).toFixed(1)}%` },
+        { label: "돌려받는 세금(최대)", value: won(r.refund) },
+        { label: "공제받지 못하는 금액", value: won(r.excess) },
+      ],
+      series: [{ label: "넣은 돈", values: [r.eligible + r.excess] }, { label: "돌려받는 세금", values: [r.refund] }],
+      chart: "bars",
+      note: "실제 환급액은 내야 할 세금(결정세액)보다 클 수 없고, 다른 공제에 따라 달라져요.",
       asOf: asOfLine(rates && rates.asOf),
     };
   }
