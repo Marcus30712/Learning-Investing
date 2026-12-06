@@ -2,6 +2,8 @@
 
 [한국어](README.md)
 
+### ▶ [Play now](https://marcus30712.github.io/Learning-Investing/)
+
 A mobile learning web app that teaches investing basics to busy office workers in Korea, guided by the character Hanyeoreum. Lessons are in Korean.
 
 > This app is for learning only. It is not investment advice; you are responsible for your own investment results.

@@ -4,6 +4,10 @@
 
 <img src="art/hanyeoreum/confident.webp" width="120" alt="한여름">
 
+### ▶ [바로 플레이하기](https://marcus30712.github.io/Learning-Investing/)
+
+휴대폰에서 열고 **홈 화면에 추가**하면 앱처럼 쓸 수 있어요.
+
 차트 볼 시간도, 공부할 힘도 없는 **직장인을 위한 투자 기초 학습 앱**이에요.
 안내 캐릭터 **한여름**과 함께 하루 5~10분, 휴대폰으로 레슨과 문제를 풀어요.
 
