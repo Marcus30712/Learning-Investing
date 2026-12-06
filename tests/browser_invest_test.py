@@ -189,3 +189,16 @@ def test_app_mark_shows_face(open_page, invest_url):
         box = page.locator("header.top .app-mark").bounding_box()
         assert round(box["width"]) == 36 and round(box["height"]) == 36, where
     assert p.errors == []
+
+
+def test_settings_update_button(open_page, invest_url):
+    """설정의 「새 업데이트 받기」: 누르면 결과를 알려 준다(개발 서버는 서비스 작업자가 없어 확인할 수 없다고 말함)"""
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator('[data-go="settings"]').click()
+    page.wait_for_selector(".settings-screen")
+    btn = page.locator("#update-check")
+    expect(btn).to_have_text("새 업데이트 받기")
+    btn.click()
+    expect(page.locator("#toasts .toast").last).to_contain_text("확인할 수 없어요")
+    assert p.errors == []

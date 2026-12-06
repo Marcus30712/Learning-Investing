@@ -1,4 +1,4 @@
-// 설정: 언어(한/영), 화면(시스템·밝게·어둡게), 소리, 하루 목표, 회사 바꾸기, 저장 내보내기/가져오기, 판 번호
+// 설정: 언어(한/영), 화면(시스템·밝게·어둡게), 소리, 하루 목표, 회사 바꾸기, 저장 내보내기/가져오기, 새 업데이트 받기, 판 번호
 import { DISCLAIMER } from "../guide/intro.js";
 import { el, mount, dialog, toast, langPick, segment } from "./dom.js";
 import { tabBar } from "./nav.js";
@@ -9,6 +9,7 @@ import { DAILY_GOALS } from "../core/rules.js";
 import { setDailyGoal } from "../appstate.js";
 import { checkImport, importCompare, notSaveText } from "../save/importsave.js";
 import { appMark } from "./appmark.js";
+import { checkForUpdate } from "../core/update.js";
 
 const VERSION = () => (typeof window.APP_VERSION === "string" && window.APP_VERSION) || t`개발판`;
 
@@ -44,6 +45,20 @@ async function importSave(app, file) {
   toast(t`저장을 가져왔어요.`);
 }
 
+async function runUpdateCheck(btn) {
+  btn.disabled = true;
+  try {
+    const r = await checkForUpdate();
+    if (r === "found") toast(t`새 판을 받고 있어요. 곧 다시 열려요.`);
+    else if (r === "none") toast(t`이미 최신이에요 (판 ${VERSION()}).`);
+    else if (r === "offline") toast(t`인터넷에 연결한 뒤 다시 눌러 주세요.`, "bad");
+    else if (r === "unsupported") toast(t`여기서는 업데이트를 확인할 수 없어요.`, "bad");
+    else toast(t`업데이트를 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.`, "bad");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 export function render(root, app) {
   const s = app.save.settings;
   const rerender = () => render(root, app);
@@ -74,6 +89,10 @@ export function render(root, app) {
         el("button", { type: "button", class: "btn ghost", id: "export", onclick: () => exportSave(app) }, t`저장 내보내기`),
         el("button", { type: "button", class: "btn ghost", id: "import", onclick: () => fileInput.click() }, t`저장 가져오기`),
         fileInput), t`기록은 이 브라우저에만 있어요. 가끔 내보내 두면 다른 기기로 옮기거나 되살릴 수 있어요.`),
+      app.cfg.features.update
+        ? row(t`업데이트`, el("button", { type: "button", class: "btn ghost wide", id: "update-check", onclick: (e) => runUpdateCheck(e.currentTarget) }, t`새 업데이트 받기`),
+          t`새 판이 있으면 받아서 한 번 다시 열려요. 기록은 그대로예요.`)
+        : null,
       app.cfg.features.intro ? el("section", { class: "panel about" }, el("p", { class: "disclaimer" }, DISCLAIMER)) : null,
       el("p", { class: "muted center version" }, t`판 ${VERSION()}`, pack && pack.version ? ` · ${t`자료 ${pack.version}`}` : "")),
     tabBar("settings", (id) => app.show(id), app.cfg.features)));

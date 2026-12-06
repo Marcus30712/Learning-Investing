@@ -13,6 +13,7 @@
   "explain": true,
   "sourceView": false,
   "intro": true,
-  "glossary": true
+  "glossary": true,
+  "update": true
  }
 }
