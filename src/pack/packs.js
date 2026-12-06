@@ -82,7 +82,9 @@ export function makePackIndex(rawPacks) {
  * 장 하나 불러오기. fetchJson(path)은 부르는 쪽이 주는 async 함수(장의 file 값을 받는다).
  * @returns {Promise<{ok:true, chapter, skipped:number} | {ok:false, error:string}>} 던지지 않는다
  */
-export async function loadChapter(fetchJson, pack, chapterId) {
+// opts.explain === false 이면 「동료에게 설명해 보기」(mode explain) 카드를 뺀다(features.explain).
+export async function loadChapter(fetchJson, pack, chapterId, opts = {}) {
+  const keepExplain = !(opts && opts.explain === false);
   try {
     const entry = ((pack && pack.chapters) || []).find((c) => String(c.id) === String(chapterId));
     if (!entry) return { ok: false, error: `없는 장이에요: ${String(chapterId)}` };
@@ -95,6 +97,7 @@ export async function loadChapter(fetchJson, pack, chapterId) {
       if (!isObj(l) || !isStr(l.id)) continue;
       const items = [];
       for (const it of Array.isArray(l.items) ? l.items : []) {
+        if (!keepExplain && isObj(it) && it.type === "speak" && it.mode === "explain") continue;
         if (itemErrors(it, sourceIds).length) skipped += 1;
         else items.push(it);
       }

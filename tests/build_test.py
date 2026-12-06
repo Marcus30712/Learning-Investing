@@ -346,13 +346,21 @@ def test_redeploy_keeps_old_chapters_and_reloads(tmp_path):
             httpd.server_close()
 
 
-def test_guide_faces_copied_and_precached(dist):
-    """한여름 표정 그림은 dist/art/hanyeoreum/에 복사되고 오프라인용 미리 받기 목록에 들어간다(원본 시트는 빼고)"""
+def test_guide_faces_copied_and_precached(tmp_path):
+    """안내 캐릭터(features.guide)를 켜면 표정 그림이 dist/art/hanyeoreum/에 복사되고 오프라인용 미리 받기 목록에 들어간다(원본 시트는 빼고)"""
+    dist = built(tmp_path / "out", config=config_with(tmp_path, features={"guide": True}))
     assert os.path.isfile(os.path.join(dist, "art", "hanyeoreum", "joy.webp"))
     assert not os.path.exists(os.path.join(dist, "art", "hanyeoreum", "source-sheet.png"))
     with open(os.path.join(dist, "sw.js"), encoding="utf-8") as f:
         sw = f.read()
     assert json.dumps("art/hanyeoreum/joy.webp") in sw
+
+
+def test_guide_faces_skipped_when_guide_off(dist):
+    """안내 캐릭터가 꺼진 앱(템플릿 기본)은 표정 그림을 싣지도, 미리 받지도 않는다"""
+    assert not os.path.exists(os.path.join(dist, "art"))
+    with open(os.path.join(dist, "sw.js"), encoding="utf-8") as f:
+        assert "art/" not in f.read()
 
 
 def test_guide_faces_small():

@@ -76,7 +76,7 @@ function createApp(cfg, index, loaded) {
     loadChapter(pack, chapterId) {
       const key = `${pack.id}:${chapterId}`;
       if (!chapters.has(key)) {
-        const p = loadChapter((file) => fetchJson(chapterUrl(pack.id, file, window.APP_CHAPTER_FILES)), pack, chapterId);
+        const p = loadChapter((file) => fetchJson(chapterUrl(pack.id, file, window.APP_CHAPTER_FILES)), pack, chapterId, { explain: cfg.features.explain });
         chapters.set(key, p);
         p.then((r) => { if (!r.ok) chapters.delete(key); });
       }

@@ -317,3 +317,9 @@ test("처음 안내: 새 저장은 seenIntro false, 칸이 없는 예전 저장�
   assert.equal(migrate({ xp: 5 }).settings.seenIntro, false);
   assert.equal(migrate({ settings: { seenIntro: true } }).settings.seenIntro, true);
 });
+
+test("migrate: seenIntro가 true가 아니면 false로 고친다", () => {
+  assert.equal(migrate({ settings: { seenIntro: "no" } }).settings.seenIntro, false);
+  assert.equal(migrate({ settings: { seenIntro: 1 } }).settings.seenIntro, false);
+  assert.equal(migrate({ settings: { seenIntro: true } }).settings.seenIntro, true);
+});
