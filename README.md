@@ -6,8 +6,8 @@
 
 ### ▶ [바로 플레이하기](https://marcus30712.github.io/Learning-Investing/)
 
-<p align="center"><img src="docs/img/card-ko-01.png" alt="카드 1: 돈 공부, 하루 5분이면 충분해요 — 홈 화면과 한여름" width="100%"></p>
-<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 다섯 장이면 투자의 큰 그림이 보여요 — 레슨 29 · 문제 178 · 용어 사전 48" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 숫자를 움직여 보세요 — 실험실 6개(복리, 적립식 vs 한 번에, 레버리지, 손실 회복, ISA vs 일반 계좌 세금, 연금 세액공제)" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 용어 사전, 동료에게 설명해 보기, 2026년 12월 기준 표시" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘은 한 레슨만 — 주소와 홈 화면에 추가, 투자 권유 아님" width="49%"></p>
+<p align="center"><img src="docs/img/card-ko-01.png" alt="카드 1: 돈 공부, 하루 5분이면 충분해요 — 투자부터 예산·대출·연말정산·사기 막기까지" width="100%"></p>
+<p align="center"><img src="docs/img/card-ko-02.png" alt="카드 2: 아홉 장이면 돈의 큰 그림이 보여요 — 레슨 49 · 문제 302 · 용어 사전 74" width="49%"> <img src="docs/img/card-ko-03.png" alt="카드 3: 숫자를 움직여 보세요 — 실험실 8개(복리, 적립식 vs 한 번에, 레버리지, 손실 회복, ISA vs 일반 계좌 세금, 연금 세액공제, 목표 금액 모으기, 상환 방식 비교)" width="49%"><br><img src="docs/img/card-ko-04.png" alt="카드 4: 용어 사전, 동료에게 설명해 보기, 2026년 12월 기준 표시" width="49%"> <img src="docs/img/card-ko-05.png" alt="카드 5: 오늘은 한 레슨만 — 주소와 홈 화면에 추가, 투자 권유 아님" width="49%"></p>
 
 휴대폰에서 열고 **홈 화면에 추가**하면 앱처럼 쓸 수 있어요.
 
