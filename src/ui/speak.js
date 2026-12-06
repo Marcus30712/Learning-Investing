@@ -22,16 +22,22 @@ function modelNode(item) {
  * @param onRate (rating: "full"|"partial"|"none") => void
  * @param tag 위쪽 작은 꼬리표(복습일 때 레슨 이름 등)
  */
+/** 모드별 머리말·안내·모범 답 제목 */
+export function speakLabels(mode) {
+  if (mode === "customer") return { cls: "customer", icon: "chat", head: t`고객 문의`, hint: t`상담사가 되어 소리 내어 답해 보세요`, model: t`모범 답안` };
+  if (mode === "explain") return { cls: "explain", icon: "chat", head: t`동료에게 설명해 보기`, hint: t`소리 내어 설명해 보세요`, model: t`모범 설명` };
+  return { cls: "interview", icon: "mic", head: t`면접관 질문`, hint: t`소리 내어 답해 보세요`, model: t`모범 답안` };
+}
+
 export function renderSpeak(item, pack, onRate, tag = null) {
-  const customer = item.mode === "customer";
-  const head = el("p", { class: `speak-head ${customer ? "customer" : "interview"}` },
-    icon(customer ? "chat" : "mic"), el("span", null, customer ? t`고객 문의` : t`면접관 질문`));
+  const L = speakLabels(item.mode);
+  const head = el("p", { class: `speak-head ${L.cls}` }, icon(L.icon), el("span", null, L.head));
   const q = el("h1", { class: "speak-q" }, item.q);
   const card = el("article", { class: "speak-card", data: { side: "front" } });
   const front = [
     tag ? el("p", { class: "tag" }, tag) : null,
     head, q,
-    el("p", { class: "speak-hint" }, customer ? t`상담사가 되어 소리 내어 답해 보세요` : t`소리 내어 답해 보세요`),
+    el("p", { class: "speak-hint" }, L.hint),
     el("button", { type: "button", class: "btn primary wide", id: "flip", onclick: flip }, t`답 보기`),
   ];
   card.append(...front.filter(Boolean));
@@ -42,7 +48,7 @@ export function renderSpeak(item, pack, onRate, tag = null) {
     card.replaceChildren(...[
       tag ? el("p", { class: "tag" }, tag) : null,
       head, el("p", { class: "speak-q small" }, item.q),
-      el("section", { class: "speak-sec" }, el("h2", null, t`모범 답안`), modelNode(item)),
+      el("section", { class: "speak-sec" }, el("h2", null, L.model), modelNode(item)),
       el("section", { class: "speak-sec keys" }, el("h2", null, t`핵심`),
         el("ul", { class: "key-list" }, item.keys.map((k) => el("li", null, icon("check"), el("span", null, k))))),
       el("div", { class: "speak-src" }, srcLine(pack, item.src), sourceButton(pack, item.src)),

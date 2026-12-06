@@ -90,3 +90,10 @@ test("출처 숨기기: setSourceView(false)면 출처 줄과 근거 단추가 �
   sv.setSourceView(true);
   assert.equal(sv.sourceViewOn(), true);
 });
+
+test("말해 보기 머리말: explain 모드는 동료에게 설명해 보기", async () => {
+  const { speakLabels } = await import("../../src/ui/speak.js");
+  assert.deepEqual(speakLabels("explain"), { cls: "explain", icon: "chat", head: "동료에게 설명해 보기", hint: "소리 내어 설명해 보세요", model: "모범 설명" });
+  assert.equal(speakLabels("customer").head, "고객 문의");
+  assert.equal(speakLabels("interview").head, "면접관 질문");
+});

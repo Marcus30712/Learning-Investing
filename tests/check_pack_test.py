@@ -288,3 +288,11 @@ def _real_packs():
 def test_real_packs_have_no_errors(slug):
     r = cp.check_pack(os.path.join(ROOT, "data", "packs", slug))
     assert r.errors == [], "\n".join(r.errors)
+
+
+def test_speak_explain_mode(tmp_path):
+    a = speak(); a["mode"] = "explain"
+    assert not errs(write_pack(tmp_path, lesson_with(a)))
+    t2 = tmp_path / "b"; t2.mkdir()
+    b = speak(); b["mode"] = "explain"; b["model"] = ["1", "2"]
+    assert "model" in errs(write_pack(t2, lesson_with(b)))

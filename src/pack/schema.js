@@ -2,7 +2,7 @@
 // tools/check_pack.py 와 같은 규칙을 쓴다.
 
 export const ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"];
-export const SPEAK_MODES = ["interview", "customer"];
+export const SPEAK_MODES = ["interview", "customer", "explain"];
 
 const isStr = (v) => typeof v === "string" && v.trim() !== "";
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -65,7 +65,7 @@ export function itemErrors(item, sourceIds) {
     }
   } else if (t === "speak") {
     if (!SPEAK_MODES.includes(item.mode)) {
-      errs.push('mode는 "interview" 또는 "customer"여야 해요');
+      errs.push('mode는 "interview", "customer", "explain" 중 하나여야 해요');
     } else if (item.mode === "customer") {
       if (!strList(item.model, 4) || item.model.length !== 4) {
         errs.push("customer 모드의 model은 4단계(공감·확인·안내·마무리) 배열이어야 해요");

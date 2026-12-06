@@ -156,7 +156,10 @@
   "학습 길": "Lessons",
   "저장 파일이 아니에요. 설정의 「저장 내보내기」로 만든 파일을 골라 주세요.": "That's not a save file. Choose a file made with \"Export save\" in Settings.",
   "끝낸 레슨 {}개, XP {}, 연속 기록 {}일": "{0} lessons done, {1} XP, {2}-day streak",
-  "지금보다 끝낸 레슨이 {}개 적어요": "That's {} fewer finished lessons than now"
+  "지금보다 끝낸 레슨이 {}개 적어요": "That's {} fewer finished lessons than now",
+  "동료에게 설명해 보기": "Explain it to a coworker",
+  "소리 내어 설명해 보세요": "Explain it out loud",
+  "모범 설명": "Model explanation"
  },
  "data": {
   "level.title.1": "Applicant",

@@ -16,7 +16,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PACKS_DIR = os.path.join(ROOT, "data", "packs")
 
 ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"]
-SPEAK_MODES = ["interview", "customer"]
+SPEAK_MODES = ["interview", "customer", "explain"]
 PACK_REQUIRED = ["id", "name", "role", "summary", "lang", "version", "focus", "sources", "chapters"]
 MIN_ITEMS, MAX_ITEMS = 6, 10
 MIN_SPEAK_PER_CHAPTER = 2
@@ -109,7 +109,7 @@ def item_errors(item, source_ids):
     elif t == "speak":
         mode = item.get("mode")
         if mode not in SPEAK_MODES:
-            errs.append('mode는 "interview" 또는 "customer"여야 해요')
+            errs.append('mode는 "interview", "customer", "explain" 중 하나여야 해요')
         elif mode == "customer":
             m = item.get("model")
             if not _strs(m, 4) or len(m) != 4:
