@@ -7,12 +7,13 @@ import { dueToday } from "../lesson/review.js";
 import { QUESTS, CHEST_XP } from "../reward/quests.js";
 import { BADGES } from "../reward/badges.js";
 import { t, tx } from "../core/i18n.js";
+import { appMark } from "./appmark.js";
 
 function header(app, pack) {
   const many = app.index.length > 1;
   const name = [el("b", null, pack.name), pack.example ? el("span", { class: "tag example" }, t`예시`) : null];
   return el("header", { class: "top" },
-    el("span", { class: "app-mark", "aria-hidden": "true" }, app.cfg.iconText),
+    appMark(app.cfg),
     many
       ? el("button", { type: "button", class: "pack-chip", id: "pack-chip", "aria-label": t`회사 바꾸기: ${pack.name}`, onclick: () => app.show("chooser") },
         name, icon("swap"))

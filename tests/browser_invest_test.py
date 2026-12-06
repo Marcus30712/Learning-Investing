@@ -173,3 +173,19 @@ def test_glossary_tab_search(open_page, invest_url):
     expect(page.locator(".glossary-screen")).to_contain_text("찾는 낱말이 없어요")
     fits(page, "사전 결과 없음")
     assert p.errors == []
+
+
+def test_app_mark_shows_face(open_page, invest_url):
+    """iconImage를 쓰면 홈·설정 왼쪽 위 박스가 글자 대신 한여름 얼굴이고, 그림이 실제로 불러와진다"""
+    p = open_home(open_page, invest_url)
+    page = p.page
+    for where in ("home", "settings"):
+        if where == "settings":
+            page.locator('[data-go="settings"]').click()
+            page.wait_for_selector(".settings-screen")
+        img = page.locator("header.top .app-mark img")
+        expect(img).to_have_attribute("src", "art/hanyeoreum/confident.webp")
+        page.wait_for_function("() => { const i = document.querySelector('header.top .app-mark img'); return i && i.complete && i.naturalWidth > 0; }")
+        box = page.locator("header.top .app-mark").bounding_box()
+        assert round(box["width"]) == 36 and round(box["height"]) == 36, where
+    assert p.errors == []

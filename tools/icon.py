@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""앱 아이콘 만들기: 강조색 바탕에 글자 하나(app.config.json의 iconText). Pillow를 쓴다.
+"""앱 아이콘 만들기: 강조색 바탕에 글자 하나(app.config.json의 iconText), 또는 그림 하나(iconImage). Pillow를 쓴다.
 
     python3 tools/icon.py <out 폴더> <글자> <#색>      out/icons/ 에 PNG를 만든다
 
@@ -115,14 +115,34 @@ def draw(size, text, color, kind, font_path, index):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def render(out, text, color):
-    """out/icons/에 아이콘을 만들고 manifest용 목록을 돌려준다"""
+def draw_image(size, image_path, kind):
+    """그림 아이콘: 그림을 정사각형으로 꽉 채운다. 보통 아이콘(any)만 모서리를 둥글게 깎는다.
+    maskable도 꽉 채운다(얼굴 그림은 가운데에 있어 안전 영역 안에 든다)."""
+    from PIL import Image, ImageDraw
+    with Image.open(image_path) as src:
+        im = src.convert("RGBA")
+    w, h = im.size
+    side = min(w, h)
+    im = im.crop(((w - side) // 2, 0, (w - side) // 2 + side, side))  # 얼굴이 위에 있으니 위쪽 기준
+    scale = 4
+    S = size * scale
+    im = im.resize((S, S), Image.LANCZOS)
+    if kind == "any":
+        mask = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * 0.22), fill=255)
+        im.putalpha(mask)
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def render(out, text, color, image=None):
+    """out/icons/에 아이콘을 만들고 manifest용 목록을 돌려준다. image(파일 경로)가 있으면 그림 아이콘"""
     text = (text or "").strip()[:2] or "?"
-    font_path, index = find_font()
+    font_path, index = (None, 0) if image else find_font()
     os.makedirs(os.path.join(out, "icons"), exist_ok=True)
     manifest = []
     for rel, size, kind, listed in ICONS:
-        draw(size, text, color, kind, font_path, index).save(os.path.join(out, rel), optimize=True)
+        pic = draw_image(size, image, kind) if image else draw(size, text, color, kind, font_path, index)
+        pic.save(os.path.join(out, rel), optimize=True)
         if listed:
             entry = {"src": rel, "sizes": "%dx%d" % (size, size), "type": "image/png"}
             if kind == "maskable":

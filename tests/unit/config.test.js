@@ -8,7 +8,7 @@ test("loadConfig({}): 기본값", () => {
   assert.equal(c.id, "learning-app");
   assert.equal(c.lang, "ko");
   assert.equal(c.keepExample, false);
-  assert.deepEqual(Object.keys(c).sort(), ["color", "features", "iconText", "id", "keepExample", "lang", "name", "tagline"]);
+  assert.deepEqual(Object.keys(c).sort(), ["color", "features", "iconImage", "iconText", "id", "keepExample", "lang", "name", "tagline"]);
 });
 
 test("loadConfig: 이상한 입력도 기본값", () => {
@@ -61,4 +61,12 @@ test("features 이상한 값은 기본값", () => {
   assert.equal(f.labs, true);
   assert.equal(f.sourceView, true);
   assert.deepEqual(loadConfig({ features: "x" }).features, loadConfig({}).features);
+});
+
+test("iconImage: art/<묶음>/<이름>.webp|png 만 받고, 아니면 빈 글자(글자 아이콘)", () => {
+  assert.equal(loadConfig({}).iconImage, "");
+  assert.equal(loadConfig({ iconImage: "art/hanyeoreum/confident.webp" }).iconImage, "art/hanyeoreum/confident.webp");
+  assert.equal(loadConfig({ iconImage: "art/x/face_2.png" }).iconImage, "art/x/face_2.png");
+  for (const bad of ["https://evil.example/a.png", "../secret.webp", "art/../x.webp", "art/a.webp", "art/a/b.gif", "art/a/b c.webp", 3, null])
+    assert.equal(loadConfig({ iconImage: bad }).iconImage, "", String(bad));
 });

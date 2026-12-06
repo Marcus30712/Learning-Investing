@@ -1,6 +1,7 @@
 // 회사 고르기: 회사 카드(이름·직무·한 줄 소개, 예시면 「예시」 표시)와 끝낸 레슨 수
 import { el, mount, icon } from "./dom.js";
 import { t } from "../core/i18n.js";
+import { appMark } from "./appmark.js";
 
 function lessonCount(pack) {
   return pack.chapters.reduce((n, c) => n + c.lessons.length, 0);
@@ -25,7 +26,7 @@ export function render(root, app) {
   mount(root, el("div", { class: "screen chooser-screen" },
     el("header", { class: "top" },
       current ? el("button", { type: "button", class: "icon-btn", "aria-label": t`학습 길로`, onclick: () => app.show("home") }, icon("close")) : null,
-      el("span", { class: "app-mark", "aria-hidden": "true" }, app.cfg.iconText),
+      appMark(app.cfg),
       el("span", { class: "app-name" }, app.cfg.name)),
     el("main", null,
       el("h1", null, t`회사 고르기`),
