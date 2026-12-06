@@ -1,0 +1,100 @@
+{
+ "id": 1,
+ "title": "베타여행 한눈에 보기",
+ "lessons": [
+  {
+   "id": "1-1",
+   "title": "베타여행 첫걸음",
+   "goal": "베타여행을 안다",
+   "summary": [
+    "베타여행은 항공권를 판다"
+   ],
+   "updated": "2026-12-01",
+   "cards": [
+    {
+     "say": "베타여행은 항공권를 파는 가상의 회사예요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    }
+   ],
+   "items": [
+    {
+     "type": "choice",
+     "concept": "소개",
+     "q": "베타여행이 파는 것은?",
+     "options": [
+      "자동차",
+      "항공권",
+      "비행기"
+     ],
+     "answer": 1,
+     "explain": "베타여행은 항공권를 팔아요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    },
+    {
+     "type": "truefalse",
+     "concept": "소개",
+     "q": "베타여행은 가상의 회사다.",
+     "answer": true,
+     "explain": "시험용 가상 회사예요.",
+     "src": {
+      "id": "help",
+      "loc": "소개 글"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1-2",
+   "title": "베타여행 두걸음",
+   "goal": "베타여행을 안다",
+   "summary": [
+    "베타여행은 항공권를 판다"
+   ],
+   "updated": "2026-12-01",
+   "cards": [
+    {
+     "say": "베타여행은 항공권를 파는 가상의 회사예요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    }
+   ],
+   "items": [
+    {
+     "type": "choice",
+     "concept": "소개",
+     "q": "베타여행이 파는 것은?",
+     "options": [
+      "자동차",
+      "항공권",
+      "비행기"
+     ],
+     "answer": 1,
+     "explain": "베타여행은 항공권를 팔아요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    },
+    {
+     "type": "truefalse",
+     "concept": "소개",
+     "q": "베타여행은 가상의 회사다.",
+     "answer": true,
+     "explain": "시험용 가상 회사예요.",
+     "src": {
+      "id": "help",
+      "loc": "소개 글"
+     }
+    }
+   ]
+  }
+ ]
+}

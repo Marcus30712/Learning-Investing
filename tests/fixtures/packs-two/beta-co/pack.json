@@ -1,0 +1,31 @@
+{
+ "id": "beta-co",
+ "name": "베타여행",
+ "role": "CS 운영 매니저",
+ "summary": "가상의 여행 예약 서비스",
+ "lang": "ko",
+ "version": "2026-12-01",
+ "focus": [
+  "기본"
+ ],
+ "sources": [
+  {
+   "id": "manual",
+   "title": "베타여행 매뉴얼 (가상)",
+   "kind": "pdf"
+  },
+  {
+   "id": "help",
+   "title": "베타여행 도움말 (가상)",
+   "kind": "web",
+   "url": "https://example.com/beta-co/help"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "베타여행 한눈에 보기",
+   "file": "ch1.json"
+  }
+ ]
+}

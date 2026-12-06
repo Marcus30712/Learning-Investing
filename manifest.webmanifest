@@ -1,0 +1,13 @@
+{
+  "name": "",
+  "short_name": "",
+  "description": "",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F8FB",
+  "theme_color": "",
+  "icons": []
+}

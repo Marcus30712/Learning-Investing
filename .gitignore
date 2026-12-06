@@ -1,0 +1,8 @@
+node_modules/
+dist/
+inbox/*
+!inbox/README.md
+tests/out/
+__pycache__/
+.pytest_cache/
+.superpowers/

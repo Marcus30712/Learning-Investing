@@ -1,0 +1,65 @@
+{
+ "id": "example-co",
+ "name": "예시컴퍼니",
+ "role": "고객지원 매니저",
+ "summary": "가상의 구독형 SaaS 회사 (팀 업무 관리 서비스 「예시플로우」)",
+ "lang": "ko",
+ "version": "2026-12-01",
+ "example": true,
+ "focus": [
+  "주문·결제 문의",
+  "계정·보안",
+  "팀 운영과 지표"
+ ],
+ "sources": [
+  {
+   "id": "jp",
+   "title": "채용공고 (가상)",
+   "kind": "job-posting"
+  },
+  {
+   "id": "manual",
+   "title": "예시플로우 제품 매뉴얼 v3 (가상)",
+   "kind": "pdf"
+  },
+  {
+   "id": "help-refund",
+   "title": "환불·해지 정책 (가상 도움말)",
+   "kind": "web",
+   "url": "https://example.com/help/refund"
+  },
+  {
+   "id": "help-account",
+   "title": "계정·보안 안내 (가상 도움말)",
+   "kind": "web",
+   "url": "https://example.com/help/account-security"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "회사·서비스 한눈에 보기",
+   "file": "ch1.json"
+  },
+  {
+   "id": 2,
+   "title": "기능·정책 이해",
+   "file": "ch2.json"
+  },
+  {
+   "id": 3,
+   "title": "고객 문의 대응",
+   "file": "ch3.json"
+  },
+  {
+   "id": 4,
+   "title": "면접 질문 연습",
+   "file": "ch4.json"
+  },
+  {
+   "id": 5,
+   "title": "모의 면접",
+   "file": "ch5.json"
+  }
+ ]
+}

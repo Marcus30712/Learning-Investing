@@ -1,0 +1,100 @@
+{
+ "id": 1,
+ "title": "<b>굵은회사</b> 한눈에 보기",
+ "lessons": [
+  {
+   "id": "1-1",
+   "title": "<i>기울임</i> 레슨",
+   "goal": "<b>굵은회사</b>을 안다",
+   "summary": [
+    "<b>굵은회사</b>은 <u>밑줄</u>를 판다"
+   ],
+   "updated": "2026-12-01",
+   "cards": [
+    {
+     "say": "<script>window.__x=2</script>카드 글",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    }
+   ],
+   "items": [
+    {
+     "type": "choice",
+     "concept": "소개",
+     "q": "<img src=x onerror=window.__x=1>",
+     "options": [
+      "<b>굵게</b>",
+      "<u>밑줄</u>",
+      "<a href=javascript:alert(1)>고리</a>"
+     ],
+     "answer": 1,
+     "explain": "<img src=y onerror=window.__x=4>",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    },
+    {
+     "type": "truefalse",
+     "concept": "소개",
+     "q": "<b>굵은회사</b>은 가상의 회사다.",
+     "answer": true,
+     "explain": "시험용 가상 회사예요.",
+     "src": {
+      "id": "help",
+      "loc": "소개 글"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1-2",
+   "title": "<b>굵은회사</b> 두걸음",
+   "goal": "<b>굵은회사</b>을 안다",
+   "summary": [
+    "<b>굵은회사</b>은 <u>밑줄</u>를 판다"
+   ],
+   "updated": "2026-12-01",
+   "cards": [
+    {
+     "say": "<b>굵은회사</b>은 <u>밑줄</u>를 파는 가상의 회사예요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    }
+   ],
+   "items": [
+    {
+     "type": "choice",
+     "concept": "소개",
+     "q": "<b>굵은회사</b>이 파는 것은?",
+     "options": [
+      "자동차",
+      "<u>밑줄</u>",
+      "비행기"
+     ],
+     "answer": 1,
+     "explain": "<b>굵은회사</b>은 <u>밑줄</u>를 팔아요.",
+     "src": {
+      "id": "manual",
+      "loc": "1쪽"
+     }
+    },
+    {
+     "type": "truefalse",
+     "concept": "소개",
+     "q": "<b>굵은회사</b>은 가상의 회사다.",
+     "answer": true,
+     "explain": "시험용 가상 회사예요.",
+     "src": {
+      "id": "help",
+      "loc": "소개 글"
+     }
+    }
+   ]
+  }
+ ]
+}

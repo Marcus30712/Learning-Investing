@@ -1,0 +1,31 @@
+{
+ "id": "alpha-co",
+ "name": "알파상사",
+ "role": "상담 매니저",
+ "summary": "가상의 문구 쇼핑몰",
+ "lang": "ko",
+ "version": "2026-12-01",
+ "focus": [
+  "기본"
+ ],
+ "sources": [
+  {
+   "id": "manual",
+   "title": "알파상사 매뉴얼 (가상)",
+   "kind": "pdf"
+  },
+  {
+   "id": "help",
+   "title": "알파상사 도움말 (가상)",
+   "kind": "web",
+   "url": "https://example.com/alpha-co/help"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "알파상사 한눈에 보기",
+   "file": "ch1.json"
+  }
+ ]
+}

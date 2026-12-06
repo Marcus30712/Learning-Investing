@@ -1,0 +1,31 @@
+{
+ "id": "html-co",
+ "name": "<b>굵은회사</b>",
+ "role": "<i>매니저</i>",
+ "summary": "<script>window.__x=3</script>",
+ "lang": "ko",
+ "version": "2026-12-01",
+ "focus": [
+  "기본"
+ ],
+ "sources": [
+  {
+   "id": "manual",
+   "title": "<b>굵은회사</b> 매뉴얼 (가상)",
+   "kind": "pdf"
+  },
+  {
+   "id": "help",
+   "title": "<b>굵은회사</b> 도움말 (가상)",
+   "kind": "web",
+   "url": "javascript:window.__x=5"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "<b>굵은회사</b> 한눈에 보기",
+   "file": "ch1.json"
+  }
+ ]
+}
