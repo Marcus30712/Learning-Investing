@@ -40,6 +40,6 @@ test("사전 데이터: 쓰지 않는 말이 없고, 세금·한도 숫자에는
     const text = `${t.term} ${t.aka.join(" ")} ${t.def}`;
     for (const w of PACK.lint.banned) assert.ok(!text.includes(w), `${t.term}: ${w}`);
     for (const w of BANNED) assert.ok(!text.includes(w), `${t.term}: ${w}`);
-    if (/\d/.test(text) && PACK.lint.dateWords.some((w) => text.includes(w))) assert.equal(t.asOf, "2026-12", t.term);
+    if (/\d/.test(text) && [...PACK.lint.dateWords, "세금", "과세"].some((w) => text.includes(w))) assert.equal(t.asOf, "2026-12", t.term);
   }
 });

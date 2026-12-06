@@ -37,6 +37,14 @@ def open_home(open_page, url):
     return p
 
 
+def clear_of_tabbar(page, sel, label):
+    """맨 아래까지 내렸을 때 마지막 요소가 아래 탭에 가리지 않는다"""
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    last = page.locator(sel).last.bounding_box()
+    bar = page.locator(".tabbar").bounding_box()
+    assert last["y"] + last["height"] <= bar["y"] + 1, f"{label}: 마지막 항목이 아래 탭에 가려요"
+
+
 def set_range(page, key, value):
     page.evaluate("""([k, v]) => { const r = document.querySelector(`input[data-key="${k}"]`);
         r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }""", [key, value])
@@ -49,6 +57,8 @@ def test_labs_tab_lists_five(open_page, invest_url):
     page.wait_for_selector(".labs-screen")
     expect(page.locator(".lab-card")).to_have_count(6)
     fits(page, "실험실 목록")
+    page.set_viewport_size({"width": 360, "height": 640})
+    clear_of_tabbar(page, ".lab-card", "실험실 목록")
     assert p.errors == []
 
 
@@ -142,6 +152,7 @@ def test_glossary_tab_search(open_page, invest_url):
     page.locator('[data-go="glossary"]').click()
     page.wait_for_selector(".glossary-screen")
     fits(page, "사전")
+    clear_of_tabbar(page, ".gl-item", "사전 목록")
     page.locator("#gl-q").fill("etf")
     first = page.locator(".gl-item").first
     expect(first.locator(".gl-term")).to_have_text("ETF")

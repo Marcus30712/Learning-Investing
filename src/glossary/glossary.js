@@ -40,7 +40,7 @@ export function render(root, app) {
   };
   input.addEventListener("input", update);
   update();
-  mount(root, el("div", { class: "screen glossary-screen" },
+  mount(root, el("div", { class: "screen with-tabs glossary-screen" },
     statusBar(app.save, app.today()),
     el("main", null,
       el("h1", { class: "screen-title" }, t`사전`),

@@ -36,7 +36,7 @@ function chart(res) {
 }
 
 function renderList(root, app) {
-  mount(root, el("div", { class: "screen labs-screen" },
+  mount(root, el("div", { class: "screen with-tabs labs-screen" },
     statusBar(app.save, app.today()),
     el("main", null,
       el("h1", { class: "screen-title" }, t`실험실`),
@@ -79,7 +79,7 @@ function renderLab(root, app, id, extra = null) {
     return el("div", { class: "lab-in" }, el("span", { class: "lab-in-head" }, el("span", null, inp.label), val), seg);
   };
   update();
-  mount(root, el("div", { class: "screen lab-screen", data: { lab: id } },
+  mount(root, el("div", { class: "screen with-tabs lab-screen", data: { lab: id } },
     el("main", null,
       el("button", { type: "button", class: "btn ghost small", id: "lab-back", onclick: () => app.show("labs") }, t`뒤로`),
       el("h1", { class: "screen-title" }, def.title),

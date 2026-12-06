@@ -74,3 +74,8 @@ test("연금 실험실: 기본값(총급여 4,500만, 연금저축 400만, IRP 2
   assert.equal(r.asOf, "2026년 12월 기준");
   assert.match(r.note, /결정세액/);
 });
+
+test("연금 실험실: 두 슬라이더를 끝까지 올려도 연금계좌 연 납입 한도(합계 1,800만 원)를 넘지 않는다", () => {
+  const max = Object.fromEntries(LAB_DEFS.pension.inputs.map((i) => [i.key, i.max]));
+  assert.ok(max.pension + max.irp <= 18_000_000, String(max.pension + max.irp));
+});

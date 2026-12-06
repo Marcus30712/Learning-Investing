@@ -1,4 +1,4 @@
-// 실험실 5개의 입력(슬라이더·고르기) 정의와 결과 글. DOM 없이 쓰는 순수 부분.
+// 실험실 6개의 입력(슬라이더·고르기) 정의와 결과 글. DOM 없이 쓰는 순수 부분.
 import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare, pensionCredit } from "./math.js";
 import { PRICE_PATHS } from "./paths.js";
 import { asOfLine } from "../core/asof.js";
@@ -61,8 +61,8 @@ export const LAB_DEFS = {
     exampleNote: EXAMPLE,
     inputs: [
       range("salary", "총급여(1년)", 20000000, 150000000, 5000000, 45000000, "won"),
-      range("pension", "연금저축에 넣을 돈", 0, 15000000, 500000, 4000000, "won"),
-      range("irp", "IRP에 넣을 돈", 0, 15000000, 500000, 2000000, "won"),
+      range("pension", "연금저축에 넣을 돈", 0, 9000000, 500000, 4000000, "won"),
+      range("irp", "IRP에 넣을 돈", 0, 9000000, 500000, 2000000, "won"),
     ],
   },
 };
