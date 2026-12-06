@@ -17,6 +17,7 @@ import * as done from "./ui/done.js";
 import * as settings from "./ui/settings.js";
 import * as labs from "./labs/labs.js";
 import { setGuide } from "./guide/guide.js";
+import { maybeShowIntro } from "./guide/intro.js";
 import guideLines from "./guide/lines.json" with { type: "json" };
 import { setSourceView } from "./ui/sourceview.js";
 
@@ -152,6 +153,7 @@ async function boot() {
   root.setAttribute("aria-busy", "false");
   if (!index.length) { emptyScreen(cfg); return; }
   app.show(app.pack() ? "home" : "chooser");
+  maybeShowIntro(app, () => app.commit({ ...app.save, settings: { ...app.save.settings, seenIntro: true } }));
 }
 
 boot().catch((e) => {

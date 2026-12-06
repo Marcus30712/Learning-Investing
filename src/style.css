@@ -359,3 +359,5 @@ button { cursor: pointer; }
 .guide.small { margin: 8px 0; }
 .guide.small .guide-face { width: 40px; height: 40px; }
 .guide.small .guide-say { font-size: .9rem; padding: 6px 10px; }
+.disclaimer { font-weight: 700; margin: 0; }
+.intro-card .guide { margin-bottom: 10px; }

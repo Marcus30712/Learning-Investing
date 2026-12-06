@@ -22,8 +22,17 @@ def invest_url():
         yield u
 
 
+DISCLAIMER = "이 앱은 공부용이에요. 투자 권유가 아니고, 투자 결과의 책임은 본인에게 있어요."
+
+
+def close_intro(page):
+    page.wait_for_selector(".modal.intro")
+    page.get_by_role("button", name="알겠어요").click()
+
+
 def open_home(open_page, url):
     p = open_page(url)
+    close_intro(p.page)
     home_ready(p.page)
     return p
 
@@ -105,4 +114,22 @@ def test_guide_bubbles_show(open_page, invest_url):
     play(page, lesson)
     expect(page.locator(".done-screen .guide")).to_have_count(1)
     fits(page, "끝 말풍선")
+    assert p.errors == []
+
+
+def test_intro_once_and_in_settings(open_page, invest_url):
+    p = open_page(invest_url)
+    page = p.page
+    dlg = page.locator(".modal.intro")
+    expect(dlg).to_contain_text(DISCLAIMER)
+    fits(page, "처음 안내")
+    page.get_by_role("button", name="알겠어요").click()
+    home_ready(page)
+    page.reload()
+    page.wait_for_selector("#app[aria-busy=false]")
+    home_ready(page)
+    expect(page.locator(".modal.intro")).to_have_count(0)
+    page.locator('[data-go="settings"]').click()
+    page.wait_for_selector(".settings-screen")
+    expect(page.locator(".settings-screen")).to_contain_text(DISCLAIMER)
     assert p.errors == []
