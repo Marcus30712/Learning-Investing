@@ -1,5 +1,6 @@
 // 팩 문제(item) 형식 점검. 앱이 불러올 때 망가진 문제를 건너뛰고,
 // tools/check_pack.py 와 같은 규칙을 쓴다.
+import { ASOF_RE } from "../core/asof.js";
 
 export const ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"];
 export const SPEAK_MODES = ["interview", "customer", "explain"];
@@ -27,8 +28,6 @@ function answerIndex(item, count, errs) {
     errs.push(`answer 번호가 범위 밖이에요 (0~${count - 1})`);
   }
 }
-
-import { ASOF_RE } from "../core/asof.js";
 
 export function itemErrors(item, sourceIds) {
   if (!isObj(item)) return ["문제가 객체가 아니에요"];

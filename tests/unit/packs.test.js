@@ -103,3 +103,18 @@ test("loadChapter: 장 id는 숫자·글자 모양이 달라도 같으면 찾는
   const r = await loadChapter(fetchFrom(files), idxPack, "2");
   assert.equal(r.ok, true);
 });
+
+test("loadChapter: explain을 끄면 mode explain 말해 보기를 뺀다(망가진 것으로 세지 않음)", async () => {
+  const copy = JSON.parse(JSON.stringify(files["ch1.json"]));
+  const src = copy.lessons[0].items[0].src;
+  const ex = { type: "speak", mode: "explain", concept: "c", q: "설명해 보세요", model: "모범", keys: ["a", "b", "c"], explain: "해설", src };
+  copy.lessons[0].items.push(ex);
+  const n = copy.lessons[0].items.length;
+  const get = async () => copy;
+  const on = await loadChapter(get, idxPack, 1);
+  assert.equal(on.chapter.lessons[0].items.length, n);
+  const off = await loadChapter(get, idxPack, 1, { explain: false });
+  assert.equal(off.chapter.lessons[0].items.length, n - 1);
+  assert.ok(off.chapter.lessons[0].items.every((it) => it.mode !== "explain"));
+  assert.equal(off.skipped, 0);
+});

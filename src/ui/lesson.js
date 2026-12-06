@@ -6,12 +6,6 @@ import { renderItem, answerNode } from "./items.js";
 import { renderSpeak } from "./speak.js";
 import { srcLine, sourceButton } from "./sourceview.js";
 import { asOfLine } from "../core/asof.js";
-
-/** 기준일 작은 줄(없으면 null) */
-function asOfNode(v) {
-  const s = asOfLine(v);
-  return s ? el("p", { class: "asof-line" }, s) : null;
-}
 import { current, nextCard, answer, rateSpeak, summary } from "../lesson/lessonflow.js";
 import { newSession, touchResult, finishInfo } from "../lesson/session.js";
 import { judge } from "../lesson/judge.js";
@@ -19,6 +13,12 @@ import { newSeed } from "../core/shuffle.js";
 import { finishLesson } from "../reward/finish.js";
 import { lessonChapter } from "../appstate.js";
 import { t } from "../core/i18n.js";
+
+/** 기준일 작은 줄(없으면 null) */
+function asOfNode(v) {
+  const s = asOfLine(v);
+  return s ? el("p", { class: "asof-line" }, s) : null;
+}
 
 // 결과가 뜬 뒤 「계속」을 막아 두는 시간(두 번 누름 막기)
 const NEXT_GUARD_MS = 350;

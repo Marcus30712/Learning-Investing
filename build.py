@@ -325,7 +325,9 @@ def build(out, packs_dir, config_path):
     with open(os.path.join(out, "manifest.webmanifest"), "wb") as f:
         f.write(man_body)
 
-    icon_files = icon.files() + copy_art(out)
+    feats = config_raw.get("features") if isinstance(config_raw.get("features"), dict) else {}
+    art_files = copy_art(out) if feats.get("guide") is True else []  # 안내 캐릭터를 켠 앱만 표정 그림을 싣는다
+    icon_files = icon.files() + art_files
     app_files = ["./", "index.html", "manifest.webmanifest"] + icon_files
     chapter_list = sorted(bodies)
     h = hashlib.sha256(data)
