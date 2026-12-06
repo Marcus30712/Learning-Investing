@@ -16,12 +16,13 @@ function lessonTitle(app, id) {
   return "";
 }
 
-function item(app, term) {
-  const def = el("div", { class: "gl-def", hidden: true },
+function item(app, term, k) {
+  const defId = `gl-def-${k}`;
+  const def = el("div", { class: "gl-def", id: defId, hidden: true },
     el("p", null, term.def),
     term.asOf ? el("p", { class: "asof-line" }, asOfLine(term.asOf)) : null,
     el("p", { class: "muted gl-lesson" }, `${t`관련 레슨`}: ${term.lesson} ${lessonTitle(app, term.lesson)}`.trim()));
-  const btn = el("button", { type: "button", class: "gl-btn", "aria-expanded": "false" },
+  const btn = el("button", { type: "button", class: "gl-btn", "aria-expanded": "false", "aria-controls": defId },
     el("b", { class: "gl-term" }, term.term),
     term.aka.length ? el("small", { class: "muted" }, term.aka.join(" · ")) : null);
   btn.addEventListener("click", () => {
@@ -36,7 +37,7 @@ export function render(root, app) {
   const input = el("input", { type: "search", id: "gl-q", placeholder: t`낱말 찾기`, "aria-label": t`낱말 찾기`, autocomplete: "off" });
   const update = () => {
     const found = searchTerms(TERMS, input.value);
-    list.replaceChildren(...(found.length ? found.map((x) => item(app, x)) : [el("li", { class: "muted gl-empty" }, t`찾는 낱말이 없어요`)]));
+    list.replaceChildren(...(found.length ? found.map((x, k) => item(app, x, k)) : [el("li", { class: "muted gl-empty" }, t`찾는 낱말이 없어요`)]));
   };
   input.addEventListener("input", update);
   update();
