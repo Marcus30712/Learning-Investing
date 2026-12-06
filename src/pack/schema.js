@@ -28,6 +28,8 @@ function answerIndex(item, count, errs) {
   }
 }
 
+import { ASOF_RE } from "../core/asof.js";
+
 export function itemErrors(item, sourceIds) {
   if (!isObj(item)) return ["문제가 객체가 아니에요"];
   if (!ITEM_TYPES.includes(item.type)) return [`모르는 type: ${String(item.type)}`];
@@ -74,6 +76,9 @@ export function itemErrors(item, sourceIds) {
       errs.push("model(모범 답안)이 없어요");
     }
     if (!strList(item.keys, 3) || item.keys.length !== 3) errs.push("keys는 핵심 3개여야 해요");
+  }
+  if (item.asOf !== undefined && !(typeof item.asOf === "string" && ASOF_RE.test(item.asOf))) {
+    errs.push('asOf(기준일)는 "2026-12"처럼 써야 해요');
   }
   return errs;
 }

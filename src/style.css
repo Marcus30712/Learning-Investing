@@ -317,3 +317,4 @@ button { cursor: pointer; }
   * { transition: none !important; animation: none !important; }
 }
 .speak-head.explain { color: var(--accent-ink); }
+.asof-line { font-size: .78rem; color: var(--ink-2); margin: 6px 0 0; }

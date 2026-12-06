@@ -4,6 +4,13 @@ import { el, mount, icon, bar, dialog } from "./dom.js";
 import { renderItem, answerNode } from "./items.js";
 import { renderSpeak } from "./speak.js";
 import { srcLine, sourceButton } from "./sourceview.js";
+import { asOfLine } from "../core/asof.js";
+
+/** 기준일 작은 줄(없으면 null) */
+function asOfNode(v) {
+  const s = asOfLine(v);
+  return s ? el("p", { class: "asof-line" }, s) : null;
+}
 import { current, nextCard, answer, rateSpeak, summary } from "../lesson/lessonflow.js";
 import { newSession, touchResult, finishInfo } from "../lesson/session.js";
 import { judge } from "../lesson/judge.js";
@@ -92,6 +99,7 @@ function run(root, app, pack, lesson) {
       el("h1", { class: "lesson-title" }, lesson.title),
       el("p", { class: "card-count" }, t`설명 ${cur.index + 1}/${lesson.cards.length}`),
       el("div", { class: "say" }, el("p", null, cur.card.say)),
+      asOfNode(cur.card.asOf),
       srcLine(pack, cur.card.src)));
     footButton(t`다음`, "primary", () => { S.flow = nextCard(S.flow); step(); });
   }
@@ -123,6 +131,7 @@ function run(root, app, pack, lesson) {
         el("p", { class: "result-head" }, icon(ok ? "check" : "cross"), el("b", null, ok ? t`정답이에요!` : t`아쉬워요`)),
         ok ? null : answerNode(it),
         it.explain ? el("p", { class: "result-explain" }, it.explain) : null,
+        asOfNode(it.asOf),
         el("div", { class: "result-actions" },
           sourceButton(pack, it.src),
           el("button", { type: "button", class: `btn ${ok ? "primary" : "coral"}`, id: "next", disabled: true, onclick: () => { S.flow = answer(S.flow, ok); step(); } }, t`계속`))));

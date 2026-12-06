@@ -79,3 +79,8 @@ test("speak explain 모드: model이 배열이면 오류", () => {
   const s = { ...base, type: "speak", mode: "explain", q: "q", model: ["1", "2"], keys: ["a", "b", "c"] };
   assert.ok(has(s, "model"));
 });
+
+test("asOf(기준일): YYYY-MM이면 통과, 다른 모양이면 오류", () => {
+  assert.deepEqual(itemErrors({ ...choice, asOf: "2026-12" }, IDS), []);
+  assert.ok(has({ ...choice, asOf: "2026/12" }, "asOf"));
+});

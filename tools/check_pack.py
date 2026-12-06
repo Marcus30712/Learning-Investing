@@ -9,6 +9,7 @@
 
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 
@@ -17,6 +18,8 @@ PACKS_DIR = os.path.join(ROOT, "data", "packs")
 
 ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"]
 SPEAK_MODES = ["interview", "customer", "explain"]
+ASOF_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+TEXT_KEYS = ("say", "q", "text", "customer", "explain", "options", "model", "chips", "lines")
 PACK_REQUIRED = ["id", "name", "role", "summary", "lang", "version", "focus", "sources", "chapters"]
 MIN_ITEMS, MAX_ITEMS = 6, 10
 MIN_SPEAK_PER_CHAPTER = 2
@@ -136,7 +139,43 @@ def _load(path, errors, label):
         return None
 
 
-def _lesson_errors(lesson, source_ids):
+def _texts(obj):
+    """카드·문제에서 사람이 읽는 글을 모두 모은다."""
+    out = []
+    for k in TEXT_KEYS:
+        v = obj.get(k)
+        if isinstance(v, str):
+            out.append(v)
+        elif isinstance(v, list):
+            out += [x for x in v if isinstance(x, str)]
+    return " ".join(out)
+
+
+def asof_errors(obj):
+    v = obj.get("asOf")
+    if v is not None and not (isinstance(v, str) and ASOF_RE.match(v)):
+        return ['asOf(기준일)는 "2026-12"처럼 써야 해요']
+    return []
+
+
+def lint_errors(obj, lint):
+    """pack.json의 lint 규칙: 금지어, 기준일이 필요한 낱말."""
+    if not isinstance(lint, dict):
+        return []
+    errs = []
+    text = _texts(obj)
+    for w in lint.get("banned") or []:
+        if isinstance(w, str) and w and w in text:
+            errs.append(f"쓰지 않는 말「{w}」이 있어요")
+    words = [w for w in lint.get("dateWords") or [] if isinstance(w, str) and w]
+    if "asOf" not in obj and re.search(r"\d", text):
+        hit = next((w for w in words if w in text), None)
+        if hit:
+            errs.append(f"「{hit}」 숫자가 있어서 기준일(asOf)이 필요해요")
+    return errs
+
+
+def _lesson_errors(lesson, source_ids, lint=None):
     """레슨 하나의 (오류, 경고)를 돌려준다."""
     errs, warns = [], []
     for key in ("id", "title", "goal"):
@@ -153,12 +192,15 @@ def _lesson_errors(lesson, source_ids):
                 errs.append(f"카드 {i}: say가 없어요")
                 continue
             errs += [f"카드 {i}: {e}" for e in src_errors(c.get("src"), source_ids)]
+            errs += [f"카드 {i}: {e}" for e in asof_errors(c) + lint_errors(c, lint)]
     items = lesson.get("items")
     if not isinstance(items, list):
         errs.append("items가 배열이 아니에요")
         return errs, warns
     for i, it in enumerate(items, 1):
         errs += [f"문제 {i}: {e}" for e in item_errors(it, source_ids)]
+        if isinstance(it, dict):
+            errs += [f"문제 {i}: {e}" for e in asof_errors(it) + lint_errors(it, lint)]
     if len(items) < MIN_ITEMS or len(items) > MAX_ITEMS:
         warns.append(f"문제 수 {len(items)}개 (권장 {MIN_ITEMS}~{MAX_ITEMS}개)")
     nums = [it["answer"] for it in items
@@ -245,7 +287,7 @@ def check_pack(path):
                 continue
             lid = lesson.get("id", f"#{n}")
             label = f"{fname} 레슨 {lid}"
-            e, w = _lesson_errors(lesson, source_ids)
+            e, w = _lesson_errors(lesson, source_ids, pack.get("lint"))
             rep.errors += [f"[{label}] {x}" for x in e]
             rep.warnings += [f"[{label}] {x}" for x in w]
             if _str(lesson.get("id")):

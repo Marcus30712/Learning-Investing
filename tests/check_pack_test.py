@@ -296,3 +296,42 @@ def test_speak_explain_mode(tmp_path):
     t2 = tmp_path / "b"; t2.mkdir()
     b = speak(); b["mode"] = "explain"; b["model"] = ["1", "2"]
     assert "model" in errs(write_pack(t2, lesson_with(b)))
+
+
+LINT = {"lint": {"banned": ["무조건"], "dateWords": ["비과세"]}}
+
+
+def test_asof_format(tmp_path):
+    a = choice(0); a["asOf"] = "2026/12"
+    assert "asOf" in errs(write_pack(tmp_path, lesson_with(a)))
+
+
+def test_lint_banned_word(tmp_path):
+    lesson = good_lesson(lid="1-7")
+    lesson["cards"] = [{"say": "무조건 사요", "src": SRC}]
+    e = errs(write_pack(tmp_path, [lesson], pack_over=LINT))
+    assert "무조건" in e and "1-7" in e
+
+
+def test_lint_banned_word_in_item(tmp_path):
+    a = choice(0); a["explain"] = "이건 무조건이에요"
+    assert "무조건" in errs(write_pack(tmp_path, lesson_with(a), pack_over=LINT))
+
+
+def test_lint_date_word_needs_asof(tmp_path):
+    lesson = good_lesson()
+    lesson["cards"] = [{"say": "비과세 한도는 200만 원", "src": SRC}]
+    assert "asOf" in errs(write_pack(tmp_path, [lesson], pack_over=LINT))
+    t2 = tmp_path / "b"; t2.mkdir()
+    lesson["cards"] = [{"say": "비과세 한도는 200만 원", "src": SRC, "asOf": "2026-12"}]
+    assert not errs(write_pack(t2, [lesson], pack_over=LINT))
+
+
+def test_lint_date_word_without_number_is_fine(tmp_path):
+    lesson = good_lesson()
+    lesson["cards"] = [{"say": "비과세라는 말을 알아봐요", "src": SRC}]
+    assert not errs(write_pack(tmp_path, [lesson], pack_over=LINT))
+
+
+def test_no_lint_example_pack_still_clean():
+    assert cp.check_pack(os.path.join(ROOT, "tests", "fixtures", "packs-example", "example-co")).errors == []

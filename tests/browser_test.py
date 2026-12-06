@@ -311,6 +311,7 @@ def test_wrong_answer_shows_explain_and_source(open_page, two_url):
     home_ready(page)
     page.locator("#now-start").click()
     lesson = load_lesson(TWO, "beta-co", "1-1")
+    expect(page.locator(".card-view .asof-line")).to_have_text("2026년 12월 기준")
     page.locator("#next").click()   # 설명 카드 1장
     for _ in range(2):
         idx = int(page.locator(".item-view").get_attribute("data-index"))
@@ -318,6 +319,7 @@ def test_wrong_answer_shows_explain_and_source(open_page, two_url):
         answer(page, item, correct=False)
         res = page.locator(".result")
         expect(res).to_contain_text(item["explain"])
+        expect(res.locator(".asof-line")).to_have_text("2026년 12월 기준")
         res.locator(".src-btn").click()
         dlg = page.locator(".modal.source")
         expect(dlg).to_contain_text("베타여행")
