@@ -166,7 +166,15 @@
   "사전": "Glossary",
   "찾는 낱말이 없어요": "No matching term",
   "낱말 찾기": "Search terms",
-  "관련 레슨": "Related lesson"
+  "관련 레슨": "Related lesson",
+  "업데이트": "Updates",
+  "새 업데이트 받기": "Get the latest update",
+  "새 판이 있으면 받아서 한 번 다시 열려요. 기록은 그대로예요.": "If there's a new version, the app downloads it and reopens once. Your progress stays.",
+  "새 판을 받고 있어요. 곧 다시 열려요.": "Downloading the new version. The app will reopen in a moment.",
+  "이미 최신이에요 (판 {}).": "You're up to date (version {}).",
+  "여기서는 업데이트를 확인할 수 없어요.": "Updates can't be checked here.",
+  "인터넷에 연결한 뒤 다시 눌러 주세요.": "You're offline. Try again once you're connected.",
+  "업데이트를 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.": "Couldn't check for updates. Try again in a moment."
  },
  "data": {
   "level.title.1": "New investor",
