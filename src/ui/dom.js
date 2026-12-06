@@ -59,6 +59,7 @@ const ICONS = {
   link: ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"],
   chest: ["M3.5 11h17v8.5h-17zM3.5 11l2-6.5h13l2 6.5M10.5 13.5v3h3v-3"],
   dict: ["M5 4.5h10.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h10.5M9 8h5M9 11h3"],
+  globe: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M3 12h18", "M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"],
   flask: ["M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3M7.5 15h9"],
 };
 
@@ -126,6 +127,14 @@ export function langPick(current, onPick) {
       type: "button", class: `seg-btn${id === current ? " on" : ""}`, lang: id, "aria-pressed": String(id === current),
       data: { lang: id }, onclick: () => { if (id !== current) onPick(id); },
     }, name)));
+}
+
+/** 언어 내림 상자(홈 머리글). 지구 아이콘 + 언어 이름 목록 */
+export function langSelect(current, onPick, id = "lang-select") {
+  const sel = el("select", { id, "aria-label": t`언어`, onchange: (e) => { if (e.target.value !== current) onPick(e.target.value); } },
+    LANG_NAMES.map(([v, name]) => el("option", { value: v, lang: v, selected: v === current }, name)));
+  sel.value = current;
+  return el("label", { class: "lang-select" }, icon("globe"), sel);
 }
 
 /** 여러 값 중 하나 고르기 단추 줄 */

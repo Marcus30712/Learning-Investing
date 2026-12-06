@@ -498,3 +498,10 @@ def test_settings_no_update_button_by_default(open_page, example_url):
     p.page.locator('[data-go="settings"]').click()
     p.page.wait_for_selector(".settings-screen")
     expect(p.page.locator("#update-check")).to_have_count(0)
+
+
+def test_home_no_language_dropdown_by_default(open_page, example_url):
+    """템플릿 기본(features.homeLang 꺼짐)에서는 홈 머리글에 언어 상자가 없다"""
+    p = open_page(example_url)
+    home_ready(p.page)
+    expect(p.page.locator("#home-lang")).to_have_count(0)
