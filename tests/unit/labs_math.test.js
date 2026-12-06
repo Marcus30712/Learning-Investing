@@ -91,3 +91,16 @@ test("rates.json: 확인된 2026년 12월 기준 값과 출처", async () => {
   assert.ok(Array.isArray(r.sources) && r.sources.length >= 1);
   for (const s of r.sources) assert.ok(s.title && /^https:\/\//.test(s.url));
 });
+
+test("pensionCredit: 연금저축 600만 원, 합계 900만 원, 5,500만 원 이하 16.5% / 넘으면 13.2%", async () => {
+  const { pensionCredit } = await import("../../src/labs/math.js");
+  const R = { pensionCap: 6_000_000, pensionTotalCap: 9_000_000, pensionRateLow: 0.165, pensionRateHigh: 0.132, pensionSalaryLine: 55_000_000 };
+  assert.deepEqual(pensionCredit({ salary: 40_000_000, pension: 6_000_000, irp: 3_000_000, rates: R }), { eligible: 9_000_000, rate: 0.165, refund: 1_485_000, excess: 0 });
+  assert.deepEqual(pensionCredit({ salary: 60_000_000, pension: 8_000_000, irp: 0, rates: R }), { eligible: 6_000_000, rate: 0.132, refund: 792_000, excess: 2_000_000 });
+  const line = pensionCredit({ salary: 55_000_000, pension: 0, irp: 9_000_000, rates: R });
+  assert.equal(line.rate, 0.165);
+  assert.equal(line.eligible, 9_000_000);
+  assert.deepEqual(pensionCredit({ salary: 30_000_000, pension: 0, irp: 0, rates: R }), { eligible: 0, rate: 0.165, refund: 0, excess: 0 });
+  const bad = pensionCredit({ salary: NaN, pension: -5, irp: Infinity, rates: R });
+  assert.ok(Object.values(bad).every((v) => Number.isFinite(v) && v >= 0));
+});
