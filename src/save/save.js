@@ -18,7 +18,7 @@ export function newSave() {
     quests: { date: null, ids: [], progress: {}, done: [], chest: false },
     badges: [],
     stats: { lessons: 0, perfect: 0, speak_full: 0, review_items: 0 },
-    settings: { sound: true, dailyGoal: 20, lang: "ko", langChosen: false }, // langChosen: 언어 단추를 직접 눌렀는지(아니면 열 때마다 휴대폰 언어)
+    settings: { sound: true, dailyGoal: 20, lang: "ko", langChosen: false, seenIntro: false }, // seenIntro: 처음 안내를 닫았는지. langChosen: 언어 단추를 직접 눌렀는지(아니면 열 때마다 휴대폰 언어)
     currentPack: null, // 지금 고른 회사 id
     packs: {},         // { 회사 id: PackProgress }
   };

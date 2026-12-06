@@ -69,3 +69,18 @@ test("truefalse needs boolean answer", () => {
   assert.ok(has({ ...base, type: "truefalse", q: "q", answer: 1 }, "answer"));
 });
 test("non-object item", () => assert.equal(itemErrors(null, IDS).length, 1));
+
+test("speak explain 모드(동료에게 설명해 보기): model 글 하나면 통과", () => {
+  const s = { ...base, type: "speak", mode: "explain", q: "ISA가 뭐야?", model: "설명", keys: ["a", "b", "c"] };
+  assert.deepEqual(itemErrors(s, IDS), []);
+});
+
+test("speak explain 모드: model이 배열이면 오류", () => {
+  const s = { ...base, type: "speak", mode: "explain", q: "q", model: ["1", "2"], keys: ["a", "b", "c"] };
+  assert.ok(has(s, "model"));
+});
+
+test("asOf(기준일): YYYY-MM이면 통과, 다른 모양이면 오류", () => {
+  assert.deepEqual(itemErrors({ ...choice, asOf: "2026-12" }, IDS), []);
+  assert.ok(has({ ...choice, asOf: "2026/12" }, "asOf"));
+});

@@ -1,0 +1,62 @@
+// 실험실 화면의 순수 부분: 슬라이더 정의와 결과 글
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { LAB_IDS, LAB_DEFS, defaults, labResult } from "../../src/labs/view.js";
+import { tabList } from "../../src/ui/nav.js";
+
+const RATES = { asOf: "2026-12", checked: true, generalRate: 0.154, isaRate: 0.099, isaFree: 2_000_000, isaFreeSeomin: 4_000_000, sources: [] };
+const BAD = /NaN|Infinity|undefined|-\d|-₩/;
+
+test("탭: 실험실이 켜지면 학습·실험실·설정, 꺼지면 학습·설정", () => {
+  assert.deepEqual(tabList({ labs: true }), ["home", "labs", "settings"]);
+  assert.deepEqual(tabList({ labs: false }), ["home", "settings"]);
+  assert.deepEqual(tabList(undefined), ["home", "settings"]);
+});
+
+test("실험실은 정확히 5개", () => {
+  assert.deepEqual(LAB_IDS, ["compound", "dca", "leverage", "recovery", "isa"]);
+  for (const id of LAB_IDS) {
+    const d = LAB_DEFS[id];
+    assert.ok(d.title && d.desc, id);
+    assert.ok(d.inputs.length >= 1, id);
+  }
+});
+
+// 모든 입력을 최솟값·최댓값(고르기는 모든 값)으로 바꿔 가며 결과 글을 검사
+function corners(id) {
+  let combos = [{}];
+  for (const inp of LAB_DEFS[id].inputs) {
+    const vals = inp.kind === "range" ? [inp.min, inp.max, inp.value] : inp.options.map((o) => o[0]);
+    combos = combos.flatMap((c) => vals.map((v) => ({ ...c, [inp.key]: v })));
+  }
+  return combos;
+}
+
+test("극단 값: 어떤 실험실에서도 결과 글에 NaN·Infinity·음수 돈이 없다", () => {
+  for (const id of LAB_IDS) {
+    for (const vals of corners(id)) {
+      const r = labResult(id, { ...defaults(id), ...vals }, RATES);
+      for (const line of r.lines) assert.doesNotMatch(`${line.label} ${line.value}`, BAD, `${id} ${JSON.stringify(vals)}`);
+      for (const s of r.series) assert.ok(s.values.every((v) => Number.isFinite(v) && v >= 0), `${id} ${s.label}`);
+    }
+  }
+});
+
+test("손실 회복: 100% 잃으면 「회복할 수 없어요」, 50%면 100%", () => {
+  const all = labResult("recovery", { loss: 100 }, RATES).lines.map((l) => l.value).join(" ");
+  assert.match(all, /회복할 수 없어요/);
+  const half = labResult("recovery", { loss: 50 }, RATES).lines[0];
+  assert.equal(half.value, "100%");
+});
+
+test("세금 실험실: 5백만 원 이익·2백만 원 손실이면 일반 770,000원, ISA 99,000원, 기준일 표시", () => {
+  const r = labResult("isa", { profit: 5_000_000, loss: 2_000_000, seomin: false }, RATES);
+  const v = Object.fromEntries(r.lines.map((l) => [l.label, l.value]));
+  assert.equal(v["일반 계좌 세금"], "770,000원");
+  assert.equal(v["ISA 세금"], "99,000원");
+  assert.equal(r.asOf, "2026년 12월 기준");
+});
+
+test("시작 값은 예시 값 표시가 있다", () => {
+  for (const id of LAB_IDS) assert.equal(LAB_DEFS[id].exampleNote, "시작 값은 예시 값이에요", id);
+});

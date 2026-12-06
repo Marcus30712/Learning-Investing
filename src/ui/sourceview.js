@@ -3,6 +3,11 @@
 import { el, icon, dialog } from "./dom.js";
 import { t } from "../core/i18n.js";
 
+let sourceView = true;
+/** 출처 보기 켜기·끄기(app.config.json features.sourceView) */
+export function setSourceView(on) { sourceView = on !== false; }
+export function sourceViewOn() { return sourceView; }
+
 const list = (src) => (Array.isArray(src) ? src : src ? [src] : []).filter((s) => s && typeof s === "object");
 
 export function safeUrl(u) {
@@ -19,6 +24,7 @@ function sourceOf(pack, id) {
 
 /** 「출처: 자료 이름 · 위치」 한 줄 */
 export function srcLine(pack, src) {
+  if (!sourceView) return null;
   const parts = list(src).map((s) => {
     const def = sourceOf(pack, s.id);
     return `${def ? def.title : s.id}${s.loc ? ` · ${s.loc}` : ""}`;
@@ -48,6 +54,7 @@ export function openSource(pack, src) {
 
 /** 「근거 보기」 단추 */
 export function sourceButton(pack, src) {
+  if (!sourceView) return null;
   if (!list(src).length) return null;
   return el("button", { type: "button", class: "btn ghost small src-btn", onclick: () => openSource(pack, src) }, icon("book"), t`근거 보기`);
 }

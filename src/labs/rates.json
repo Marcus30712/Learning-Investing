@@ -1,0 +1,13 @@
+{
+ "asOf": "2026-12",
+ "checked": true,
+ "generalRate": 0.154,
+ "isaRate": 0.099,
+ "isaFree": 2000000,
+ "isaFreeSeomin": 4000000,
+ "sources": [
+  {"title": "국가법령정보센터 조세특례제한법 제91조의18(개인종합자산관리계좌에 대한 과세특례)", "url": "https://www.law.go.kr/법령/조세특례제한법/제91조의18"},
+  {"title": "국가법령정보센터 소득세법 제129조(원천징수세율)", "url": "https://www.law.go.kr/법령/소득세법/제129조"},
+  {"title": "국가법령정보센터 지방세법 제103조의13(특별징수)", "url": "https://www.law.go.kr/법령/지방세법/제103조의13"}
+ ]
+}

@@ -10,6 +10,16 @@ const DEFAULTS = Object.freeze({
   keepExample: false,
 });
 
+const FEATURE_DEFAULTS = Object.freeze({ guide: false, labs: false, explain: false, sourceView: true, intro: false });
+
+/** 기능 켜기·끄기 값. 불리언이 아닌 값은 기본값 */
+function loadFeatures(raw) {
+  const r = raw !== null && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const out = {};
+  for (const [k, d] of Object.entries(FEATURE_DEFAULTS)) out[k] = typeof r[k] === "boolean" ? r[k] : d;
+  return out;
+}
+
 const str = (v, d) => (typeof v === "string" && v.trim() ? v.trim() : d);
 
 /** 빠진·이상한 칸은 기본값으로 채운 설정 */
@@ -23,6 +33,7 @@ export function loadConfig(raw) {
     iconText: str(r.iconText, DEFAULTS.iconText),
     lang: r.lang === "en" ? "en" : "ko",
     keepExample: r.keepExample === true,
+    features: loadFeatures(r.features),
   };
 }
 

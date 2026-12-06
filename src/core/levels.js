@@ -5,7 +5,7 @@ export const LEVEL_MAX = 30;
 export const LEVEL_BASE = 30;   // 1→2에 필요한 XP
 export const LEVEL_STEP = 10;   // 레벨마다 더 필요한 XP
 
-const TITLES = ["지원자", "준비생", "면접 준비생", "실전 연습생", "답변 장인", "면접 마스터"]; // I18N_SKIP: 한국어 이름표, 영어는 key로
+const TITLES = ["새내기 투자자", "적립 견습생", "분산 연습생", "절세 탐구생", "장기 투자자", "복리 장인"]; // I18N_SKIP: 한국어 이름표, 영어는 key로
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const okXp = (xp) => (typeof xp === "number" && Number.isFinite(xp) && xp > 0 ? xp : 0);
 const clampLevel = (L) => Math.min(LEVEL_MAX, Math.max(1, Number.isFinite(L) ? Math.floor(L) : 1));

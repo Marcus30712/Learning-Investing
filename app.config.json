@@ -1,1 +1,16 @@
-{"id":"hanyeoreum-invest","name":"한여름과 투자","tagline":"직장인을 위한 투자 기초, 하루 5분","color":"#e8833a","iconText":"여","lang":"ko","keepExample":false}
+{
+ "id": "hanyeoreum-invest",
+ "name": "한여름과 투자",
+ "tagline": "직장인을 위한 투자 기초, 하루 5분",
+ "color": "#e8833a",
+ "iconText": "여",
+ "lang": "ko",
+ "keepExample": false,
+ "features": {
+  "guide": true,
+  "labs": true,
+  "explain": true,
+  "sourceView": false,
+  "intro": true
+ }
+}

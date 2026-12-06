@@ -15,8 +15,13 @@ import * as lesson from "./ui/lesson.js";
 import * as review from "./ui/review.js";
 import * as done from "./ui/done.js";
 import * as settings from "./ui/settings.js";
+import * as labs from "./labs/labs.js";
+import { setGuide } from "./guide/guide.js";
+import { maybeShowIntro } from "./guide/intro.js";
+import guideLines from "./guide/lines.json" with { type: "json" };
+import { setSourceView } from "./ui/sourceview.js";
 
-const SCREENS = { chooser, home, lesson, review, done, settings };
+const SCREENS = { chooser, home, lesson, review, done, settings, labs };
 const root = document.getElementById("app");
 
 async function fetchJson(url) {
@@ -91,6 +96,7 @@ function createApp(cfg, index, loaded) {
     },
     show(name, params = {}) {
       let screen = SCREENS[name] ? name : "home";
+      if (screen === "labs" && !cfg.features.labs) screen = "home";
       if ((screen === "home" || screen === "lesson" || screen === "review") && !app.pack()) screen = "chooser";
       app.screen = screen;
       document.title = cfg.name;
@@ -110,6 +116,8 @@ function emptyScreen(cfg) {
 
 async function boot() {
   const cfg = loadConfig(window.APP_CONFIG);
+  setSourceView(cfg.features.sourceView);
+  setGuide(cfg.features.guide, guideLines);
   document.documentElement.style.setProperty("--accent", cfg.color);
   applyTheme(themeKey(cfg));
   watchSystem(themeKey(cfg));
@@ -145,6 +153,7 @@ async function boot() {
   root.setAttribute("aria-busy", "false");
   if (!index.length) { emptyScreen(cfg); return; }
   app.show(app.pack() ? "home" : "chooser");
+  maybeShowIntro(app, () => app.commit({ ...app.save, settings: { ...app.save.settings, seenIntro: true } }));
 }
 
 boot().catch((e) => {

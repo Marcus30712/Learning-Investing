@@ -60,3 +60,8 @@ test("이미 가진 배지는 다시 돌려주지 않음", () => {
   const s = save((x) => { x.stats.lessons = 1; x.badges = ["first_lesson"]; });
   assert.deepEqual(checkBadges(s, ctx()), []);
 });
+
+test("배지 이름에 면접 준비용 낱말(회사)이 없다", async () => {
+  const { BADGES } = await import("../../src/reward/badges.js");
+  for (const b of BADGES) assert.doesNotMatch(`${b.name} ${b.desc}`, /회사|면접|지원자/, b.id);
+});

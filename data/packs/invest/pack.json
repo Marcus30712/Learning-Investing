@@ -1,0 +1,265 @@
+{
+ "id": "invest",
+ "name": "한여름과 투자",
+ "role": "직장인 투자 기초",
+ "summary": "차트 볼 시간 없는 직장인을 위한 투자 기초",
+ "lang": "ko",
+ "version": "2026-12-06",
+ "focus": [
+  "지수 투자",
+  "적립식 투자",
+  "절세 계좌",
+  "위험 관리",
+  "현금 흐름"
+ ],
+ "sources": [
+  {
+   "id": "law-isa",
+   "title": "조세특례제한법 제91조의18 (개인종합자산관리계좌 과세특례)",
+   "kind": "web",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제91조의18"
+  },
+  {
+   "id": "law-wht",
+   "title": "소득세법 제129조 (원천징수세율)",
+   "kind": "web",
+   "url": "https://www.law.go.kr/법령/소득세법/제129조"
+  },
+  {
+   "id": "law-pension",
+   "title": "소득세법 제59조의3 (연금계좌세액공제)",
+   "kind": "web",
+   "url": "https://www.law.go.kr/법령/소득세법/제59조의3"
+  },
+  {
+   "id": "notes",
+   "title": "계산과 개념 메모 (docs/research/concepts.md)",
+   "kind": "md"
+  },
+  {
+   "id": "spdji-sp500",
+   "title": "S&P Dow Jones Indices, S&P 500 브로셔",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-brochure.pdf"
+  },
+  {
+   "id": "spdji-gics",
+   "title": "S&P Dow Jones Indices, S&P 500 섹터 지수와 GICS 개요",
+   "kind": "web",
+   "url": "https://spglobal.com/spdji/en/documents/education/talking-points-an-overview-of-sp-500-sector-indices-and-25-years-of-gics.pdf"
+  },
+  {
+   "id": "spiva-2025",
+   "title": "S&P Dow Jones Indices, SPIVA U.S. Scorecard Year-End 2025",
+   "kind": "web",
+   "url": "https://spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf"
+  },
+  {
+   "id": "spiva-numbers",
+   "title": "S&P Dow Jones Indices, SPIVA by the Numbers",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/index-tv/article/spiva-by-the-numbers-a-global-perspective/"
+  },
+  {
+   "id": "kbam-etf-tax",
+   "title": "KB자산운용, 해외 투자 ETF는 세금을 어떻게 낼까? (2026년 6월 기준)",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/domestic-vs-overseas-etf-tax-comparison"
+  },
+  {
+   "id": "kbam-etf-domestic",
+   "title": "KB자산운용, 국내 상장 ETF는 세금 어떻게 낼까? (2026년 6월 기준)",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/etf-tax-guide-domestic-vs-other-types"
+  },
+  {
+   "id": "kbsec-overseas",
+   "title": "KB증권, 해외주식 양도소득세 안내",
+   "kind": "web",
+   "url": "https://www.kbsec.com/go.able?linkcd=s040426040000"
+  },
+  {
+   "id": "kbam-pension-deduct",
+   "title": "KB자산운용, 내 연봉으로 연금 세액공제는 얼마나 받을 수 있을까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/pension/guide/pension-tax-deduction-refund-guide"
+  },
+  {
+   "id": "kbam-pension-tax",
+   "title": "KB자산운용, 연금 받을 때 세금은 얼마나 낼까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/fund/pension/guide/pension-withdrawal-income-tax-guide-15-million-threshold"
+  },
+  {
+   "id": "fsc-pension",
+   "title": "금융위원회, 퇴직연금감독규정 개정 (DC·IRP 위험자산 투자한도)",
+   "kind": "web",
+   "url": "https://fsc.go.kr/no010101/71642"
+  },
+  {
+   "id": "fsc-tdf",
+   "title": "금융위원회, 퇴직연금 운용규제 개선 (적격 TDF 100% 투자 허용)",
+   "kind": "web",
+   "url": "https://www.fsc.go.kr/no010101/73294"
+  },
+  {
+   "id": "fsc-leverage",
+   "title": "금융위원회, 레버리지·단일종목 상품 투자자 유의사항",
+   "kind": "web",
+   "url": "https://www.fsc.go.kr/no010101/86973"
+  },
+  {
+   "id": "sisa-productive-isa",
+   "title": "시사매거진, 생산적금융 ISA·우리아이자립펀드 농어촌특별세 비과세 대상 추가 (2026.12.2 본회의)",
+   "kind": "web",
+   "url": "https://www.sisamagazine.co.kr/article/1000000001284"
+  },
+  {
+   "id": "mt-pension",
+   "title": "머니투데이, '저축'서 '투자'로 바뀐 퇴직연금 (2026.9.29)",
+   "kind": "web",
+   "url": "https://www.mt.co.kr/stock/2026/09/29/2026092915162375136"
+  },
+  {
+   "id": "herald-70",
+   "title": "헤럴드경제, 퇴직연금에 걸린 70% 룰 (2026.6.23)",
+   "kind": "web",
+   "url": "https://www.heraldk.com/article/2026062318205779499"
+  },
+  {
+   "id": "mirae-pension-tax",
+   "title": "미래에셋투자와연금센터, 퇴직연금을 받을 때 세금은 얼마나 내나요?",
+   "kind": "web",
+   "url": "https://investpension.miraeasset.com/contents/view.do?idx=22640"
+  },
+  {
+   "id": "mirae-account",
+   "title": "미래에셋증권, 연금저축계좌 안내",
+   "kind": "web",
+   "url": "https://investments.miraeasset.com/magi/annuity/account.do"
+  },
+  {
+   "id": "toss-cma",
+   "title": "토스뱅크, CMA 금리·종류·파킹통장 비교",
+   "kind": "web",
+   "url": "https://www.tossbank.com/articles/cma"
+  },
+  {
+   "id": "kb-reits",
+   "title": "KB국민은행 KB의 생각, 리츠(REITs) 소액으로 부동산에 투자해요",
+   "kind": "web",
+   "url": "https://kbthink.com/investment/issues/reits-real-estate.html"
+  },
+  {
+   "id": "spdji-aristocrats",
+   "title": "S&P Dow Jones Indices, Dividend Aristocrats",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/landing/topic/aristocrats"
+  },
+  {
+   "id": "fss-coveredcall",
+   "title": "금융감독원, 커버드콜 ETF 관련 투자자 유의사항 안내 (2026.12.2)",
+   "kind": "web",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290498"
+  },
+  {
+   "id": "kbam-coveredcall",
+   "title": "KB자산운용, 월분배·커버드콜 ETF는 어떻게 다를까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/monthly-dividend-covered-call-etf-guide"
+  },
+  {
+   "id": "molit-reits",
+   "title": "국토교통부, 리츠(REITs) 관련 Q&A",
+   "kind": "web",
+   "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=406"
+  },
+  {
+   "id": "kdi-bond",
+   "title": "KDI 경제교육·정보센터, 채권과 이자율",
+   "kind": "web",
+   "url": "https://eiec.kdi.re.kr/material/ecoQueView.do?idx=4343"
+  },
+  {
+   "id": "kb-mmf",
+   "title": "KB국민은행 KB의 생각, MMF 뜻과 CMA와의 차이",
+   "kind": "web",
+   "url": "https://kbthink.com/fund/mmf.html"
+  },
+  {
+   "id": "bengen-1994",
+   "title": "William P. Bengen, Determining Withdrawal Rates Using Historical Data (1994)",
+   "kind": "web",
+   "url": "https://www.financialplanningassociation.org/sites/default/files/2021-05/It%20Was%2020%20Years%20Ago%20Today.pdf"
+  }
+ ],
+ "lint": {
+  "banned": [
+   "무조건",
+   "꼭 사세요",
+   "사야 해요",
+   "몰빵",
+   "존버",
+   "개꿀",
+   "개이득",
+   "흑우",
+   "국룰",
+   "주린이",
+   "떡상",
+   "떡락",
+   "가즈아",
+   "설거지",
+   "ㅋㅋ",
+   "ㅂㅅ",
+   "존나",
+   "좆",
+   "시발",
+   "X발",
+   "씨발",
+   "강력 추천",
+   "100% 수익",
+   "절대 안 잃"
+  ],
+  "dateWords": [
+   "세율",
+   "비과세",
+   "한도",
+   "세액공제",
+   "분리과세",
+   "납입",
+   "원천징수",
+   "법인세",
+   "감면",
+   "위험자산",
+   "공제",
+   "소득세"
+  ]
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "title": "왜 투자하나",
+   "file": "ch1.json"
+  },
+  {
+   "id": 2,
+   "title": "무엇을 사나",
+   "file": "ch2.json"
+  },
+  {
+   "id": 3,
+   "title": "어떻게 사나",
+   "file": "ch3.json"
+  },
+  {
+   "id": 4,
+   "title": "어디에 담나",
+   "file": "ch4.json"
+  },
+  {
+   "id": 5,
+   "title": "현금 흐름 만들기",
+   "file": "ch5.json"
+  }
+ ]
+}

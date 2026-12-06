@@ -1,0 +1,34 @@
+{
+ "id": "mini-co",
+ "name": "미니 투자",
+ "role": "학습",
+ "summary": "시험용 투자 팩",
+ "lang": "ko",
+ "version": "2026-12-06",
+ "focus": [
+  "복리"
+ ],
+ "sources": [
+  {
+   "id": "gov",
+   "title": "시험용 공식 자료",
+   "kind": "web",
+   "url": "https://example.com/gov"
+  }
+ ],
+ "lint": {
+  "banned": [
+   "무조건"
+  ],
+  "dateWords": [
+   "비과세"
+  ]
+ },
+ "chapters": [
+  {
+   "id": 1,
+   "title": "왜 투자하나",
+   "file": "ch1.json"
+  }
+ ]
+}

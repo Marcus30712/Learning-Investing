@@ -1,4 +1,5 @@
 // 설정: 언어(한/영), 화면(시스템·밝게·어둡게), 소리, 하루 목표, 회사 바꾸기, 저장 내보내기/가져오기, 판 번호
+import { DISCLAIMER } from "../guide/intro.js";
 import { el, mount, dialog, toast, langPick, segment } from "./dom.js";
 import { tabBar } from "./nav.js";
 import { getTheme, setTheme } from "./theme.js";
@@ -72,6 +73,7 @@ export function render(root, app) {
         el("button", { type: "button", class: "btn ghost", id: "export", onclick: () => exportSave(app) }, t`저장 내보내기`),
         el("button", { type: "button", class: "btn ghost", id: "import", onclick: () => fileInput.click() }, t`저장 가져오기`),
         fileInput), t`기록은 이 브라우저에만 있어요. 가끔 내보내 두면 다른 기기로 옮기거나 되살릴 수 있어요.`),
+      app.cfg.features.intro ? el("section", { class: "panel about" }, el("p", { class: "disclaimer" }, DISCLAIMER)) : null,
       el("p", { class: "muted center version" }, t`판 ${VERSION()}`, pack && pack.version ? ` · ${t`자료 ${pack.version}`}` : "")),
-    tabBar("settings", (id) => app.show(id))));
+    tabBar("settings", (id) => app.show(id), app.cfg.features)));
 }

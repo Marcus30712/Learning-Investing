@@ -2,7 +2,7 @@
 // tools/check_pack.py 와 같은 규칙을 쓴다.
 
 export const ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"];
-export const SPEAK_MODES = ["interview", "customer"];
+export const SPEAK_MODES = ["interview", "customer", "explain"];
 
 const isStr = (v) => typeof v === "string" && v.trim() !== "";
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -27,6 +27,8 @@ function answerIndex(item, count, errs) {
     errs.push(`answer 번호가 범위 밖이에요 (0~${count - 1})`);
   }
 }
+
+import { ASOF_RE } from "../core/asof.js";
 
 export function itemErrors(item, sourceIds) {
   if (!isObj(item)) return ["문제가 객체가 아니에요"];
@@ -65,7 +67,7 @@ export function itemErrors(item, sourceIds) {
     }
   } else if (t === "speak") {
     if (!SPEAK_MODES.includes(item.mode)) {
-      errs.push('mode는 "interview" 또는 "customer"여야 해요');
+      errs.push('mode는 "interview", "customer", "explain" 중 하나여야 해요');
     } else if (item.mode === "customer") {
       if (!strList(item.model, 4) || item.model.length !== 4) {
         errs.push("customer 모드의 model은 4단계(공감·확인·안내·마무리) 배열이어야 해요");
@@ -74,6 +76,9 @@ export function itemErrors(item, sourceIds) {
       errs.push("model(모범 답안)이 없어요");
     }
     if (!strList(item.keys, 3) || item.keys.length !== 3) errs.push("keys는 핵심 3개여야 해요");
+  }
+  if (item.asOf !== undefined && !(typeof item.asOf === "string" && ASOF_RE.test(item.asOf))) {
+    errs.push('asOf(기준일)는 "2026-12"처럼 써야 해요');
   }
   return errs;
 }

@@ -60,3 +60,11 @@ test("importCompare: tolerates odd input", () => {
   assert.equal(c.fewerLessons, 0);
   assert.match(c.summary, /끝낸 레슨 0개, XP 0/);
 });
+
+test("import: seenIntro 칸이 없는 예전 저장도 받아들이고 false로 채운다", () => {
+  const old = newSave();
+  delete old.settings.seenIntro;
+  const r = checkImport(old);
+  assert.equal(r.ok, true);
+  assert.equal(r.save.settings.seenIntro, false);
+});

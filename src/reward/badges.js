@@ -6,8 +6,8 @@ export const BADGES = [
   { id: "first_speak_full", name: "다 말했어요", desc: "말해 보기를 \"다 말했어요\"로 끝내요" },
   { id: "review_10", name: "복습 10장", desc: "복습 카드를 10장 해요" },
   { id: "streak_7", name: "연속 7일", desc: "7일 연속으로 하루 목표를 채워요" },
-  { id: "pack_complete", name: "회사 정복", desc: "한 회사의 모든 레슨을 끝내요" },
-  { id: "second_pack", name: "두 번째 회사", desc: "두 번째 회사의 레슨을 끝내요" },
+  { id: "pack_complete", name: "과정 완주", desc: "모든 레슨을 끝내요" },
+  { id: "second_pack", name: "두 번째 과정", desc: "두 번째 과정의 레슨을 끝내요" },
 ];
 
 const stat = (s, k) => (s.stats && Number(s.stats[k])) || 0;

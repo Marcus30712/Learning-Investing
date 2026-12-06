@@ -344,3 +344,20 @@ def test_redeploy_keeps_old_chapters_and_reloads(tmp_path):
             browser.close()
             httpd.shutdown()
             httpd.server_close()
+
+
+def test_guide_faces_copied_and_precached(dist):
+    """한여름 표정 그림은 dist/art/hanyeoreum/에 복사되고 오프라인용 미리 받기 목록에 들어간다(원본 시트는 빼고)"""
+    assert os.path.isfile(os.path.join(dist, "art", "hanyeoreum", "joy.webp"))
+    assert not os.path.exists(os.path.join(dist, "art", "hanyeoreum", "source-sheet.png"))
+    with open(os.path.join(dist, "sw.js"), encoding="utf-8") as f:
+        sw = f.read()
+    assert json.dumps("art/hanyeoreum/joy.webp") in sw
+
+
+def test_guide_faces_small():
+    art = os.path.join(ROOT, "art", "hanyeoreum")
+    faces = [f for f in os.listdir(art) if f.endswith(".webp")]
+    assert len(faces) == 9
+    for f in faces:
+        assert os.path.getsize(os.path.join(art, f)) <= 30 * 1024, f

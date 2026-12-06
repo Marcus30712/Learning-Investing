@@ -28,7 +28,7 @@ test("constants and new save shape", () => {
   assert.deepEqual(s.levels, { granted: 1 });
   assert.deepEqual(s.streak, { days: 0, best: 0, lastGoalDate: null, todayDate: null, todayXp: 0 });
   assert.deepEqual(s.stats, { lessons: 0, perfect: 0, speak_full: 0, review_items: 0 });
-  assert.deepEqual(s.settings, { sound: true, dailyGoal: 20, lang: "ko", langChosen: false });
+  assert.deepEqual(s.settings, { sound: true, dailyGoal: 20, lang: "ko", langChosen: false, seenIntro: false });
   assert.equal(s.currentPack, null);
   assert.deepEqual(s.packs, {});
   assert.deepEqual(newPackProgress(), {
@@ -90,7 +90,7 @@ test("migrate: fills missing nested fields, keeps existing values", () => {
   const s = migrate({ xp: 50, streak: { days: 3 }, settings: { sound: false }, packs: { a: { completed_lessons: ["1-1"] } } });
   assert.equal(s.xp, 50);
   assert.deepEqual(s.streak, { days: 3, best: 0, lastGoalDate: null, todayDate: null, todayXp: 0 });
-  assert.deepEqual(s.settings, { sound: false, dailyGoal: 20, lang: "ko", langChosen: true });
+  assert.deepEqual(s.settings, { sound: false, dailyGoal: 20, lang: "ko", langChosen: true, seenIntro: false });
   assert.deepEqual(s.packs.a, { completed_lessons: ["1-1"], current_lesson: null, review: [], weak_concepts: {}, seen_updates: {} });
   assert.equal(s.saveVer, 1);
 });
@@ -112,7 +112,7 @@ test("migrate: wrong-typed fields fall back to defaults", () => {
   });
   assert.equal(s.xp, 0);
   assert.deepEqual(s.streak, newSave().streak);
-  assert.deepEqual(s.settings, { sound: true, dailyGoal: 20, lang: "ko", langChosen: true });
+  assert.deepEqual(s.settings, { sound: true, dailyGoal: 20, lang: "ko", langChosen: true, seenIntro: false });
   assert.deepEqual(s.badges, []);
   assert.deepEqual(s.stats, newSave().stats);
   assert.deepEqual(s.packs, {});
@@ -309,4 +309,11 @@ test("quests.chest: 새 저장은 false, 옛 저장은 false로 채우고 이상
   assert.equal(migrate({ quests: { date: null, ids: [], progress: {}, done: [] } }).quests.chest, false);
   assert.equal(migrate({ quests: { chest: "yes" } }).quests.chest, false);
   assert.equal(migrate({ quests: { chest: true } }).quests.chest, true);
+});
+
+test("처음 안내: 새 저장은 seenIntro false, 칸이 없는 예전 저장도 false로 채움", () => {
+  assert.equal(newSave().settings.seenIntro, false);
+  assert.equal(migrate({ settings: {} }).settings.seenIntro, false);
+  assert.equal(migrate({ xp: 5 }).settings.seenIntro, false);
+  assert.equal(migrate({ settings: { seenIntro: true } }).settings.seenIntro, true);
 });

@@ -1,4 +1,5 @@
 // 홈(학습 길): 상태 줄, 지금 할 레슨, 오늘 복습, 오늘의 퀘스트, 장·레슨 목록(잠금·새 내용 점), 배지
+import { say, homeSituation } from "../guide/guide.js";
 import { el, mount, icon, bar, dialog, toast } from "./dom.js";
 import { statusBar, tabBar } from "./nav.js";
 import { curriculum, nextLesson } from "../pack/curriculum.js";
@@ -129,10 +130,11 @@ export function render(root, app) {
     statusBar(app.save, app.today()),
     el("main", null,
       el("h1", { class: "sr" }, t`학습 길`),
+      say(homeSituation(app.save, new Date().getHours())),
       nowPanel(app, pack, curId),
       reviewPanel(app, pack),
       questPanel(app),
       chapterList(app, pack, curId),
       badgePanel(app)),
-    tabBar("home", (id) => app.show(id))));
+    tabBar("home", (id) => app.show(id), app.cfg.features)));
 }
