@@ -159,7 +159,10 @@
   "지금보다 끝낸 레슨이 {}개 적어요": "That's {} fewer finished lessons than now",
   "동료에게 설명해 보기": "Explain it to a coworker",
   "소리 내어 설명해 보세요": "Explain it out loud",
-  "모범 설명": "Model explanation"
+  "모범 설명": "Model explanation",
+  "실험실": "Labs",
+  "실험실에서 해 보기": "Try it in the lab",
+  "뒤로": "Back"
  },
  "data": {
   "level.title.1": "Applicant",

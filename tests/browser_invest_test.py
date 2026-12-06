@@ -1,0 +1,81 @@
+"""한여름과 투자 기능(실험실, 한여름, 처음 안내) 브라우저 시험.
+
+시험용 설정 tests/fixtures/app.features.json(기능 켬)과 시험용 팩 tests/fixtures/packs-invest를 쓴다.
+"""
+import os
+import re
+
+import pytest
+from playwright.sync_api import expect
+
+from browser_test import ROOT, dev_server, fits, home_ready, load_lesson, play, pw, browser, open_page  # noqa: F401
+
+INVEST = os.path.join(ROOT, "tests", "fixtures", "packs-invest")
+FEAT = os.path.join(ROOT, "tests", "fixtures", "app.features.json")
+LABS = ["compound", "dca", "leverage", "recovery", "isa"]
+BAD = re.compile(r"NaN|Infinity|undefined|-\d")
+
+
+@pytest.fixture(scope="module")
+def invest_url():
+    with dev_server(INVEST, FEAT) as u:
+        yield u
+
+
+def open_home(open_page, url):
+    p = open_page(url)
+    home_ready(p.page)
+    return p
+
+
+def set_range(page, key, value):
+    page.evaluate("""([k, v]) => { const r = document.querySelector(`input[data-key="${k}"]`);
+        r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }""", [key, value])
+
+
+def test_labs_tab_lists_five(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator('[data-go="labs"]').click()
+    page.wait_for_selector(".labs-screen")
+    expect(page.locator(".lab-card")).to_have_count(5)
+    fits(page, "실험실 목록")
+    assert p.errors == []
+
+
+def test_labs_extremes(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator('[data-go="labs"]').click()
+    for lab in LABS:
+        page.locator(f'.lab-card[data-lab="{lab}"]').click()
+        page.wait_for_selector(f'.lab-screen[data-lab="{lab}"]')
+        expect(page.locator(".example-note")).to_have_text("시작 값은 예시 값이에요")
+        ranges = page.locator('input[type="range"]')
+        for i in range(ranges.count()):
+            r = ranges.nth(i)
+            key = r.get_attribute("data-key")
+            for v in (r.get_attribute("min"), r.get_attribute("max")):
+                set_range(page, key, v)
+                assert not BAD.search(page.locator(".lab-out").inner_text()), f"{lab} {key}={v}"
+                fits(page, f"실험실 {lab}")
+        chips = page.locator(".lab-seg .chip")
+        for i in range(chips.count()):
+            chips.nth(i).click()
+            assert not BAD.search(page.locator(".lab-out").inner_text()), f"{lab} chip {i}"
+        if lab == "recovery":
+            set_range(page, "loss", 100)
+            expect(page.locator(".lab-out")).to_contain_text("회복할 수 없어요")
+        page.locator("#lab-back").click()
+        page.wait_for_selector(".labs-screen")
+    assert p.errors == []
+
+
+def test_lesson_end_opens_its_lab(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    page.locator("#now-start").click()
+    play(page, load_lesson(INVEST, "mini-co", "1-1"))
+    page.locator("#try-lab").click()
+    page.wait_for_selector('.lab-screen[data-lab="recovery"]')
+    assert p.errors == []

@@ -49,9 +49,9 @@ def free_port():
 
 
 @contextlib.contextmanager
-def dev_server(packs_dir):
+def dev_server(packs_dir, config=CONFIG):
     port = free_port()
-    proc = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "dev.py"), "--port", str(port), "--packs-dir", packs_dir, "--config", CONFIG],
+    proc = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "dev.py"), "--port", str(port), "--packs-dir", packs_dir, "--config", config],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         line = proc.stdout.readline().strip()

@@ -27,8 +27,14 @@ export function statusBar(save, today) {
       el("span", { class: "sr" }, top ? t`가장 높은 레벨이에요` : t`다음 레벨까지 ${p.need - p.into} XP`)));
 }
 
-export function tabBar(active, go) {
-  const tabs = [["home", t`학습`, "book"], ["settings", t`설정`, "gear"]];
+/** 아래 탭 목록. 실험실이 켜져 있으면 가운데에 */
+export function tabList(features) {
+  return features && features.labs === true ? ["home", "labs", "settings"] : ["home", "settings"];
+}
+
+export function tabBar(active, go, features) {
+  const all = { home: [t`학습`, "book"], labs: [t`실험실`, "flask"], settings: [t`설정`, "gear"] };
+  const tabs = tabList(features).map((id) => [id, ...all[id]]);
   return el("nav", { class: "tabbar", "aria-label": t`화면 이동` }, tabs.map(([id, label, ic]) => el("button", {
     type: "button", class: `tab${id === active ? " on" : ""}`, data: { go: id }, "aria-current": id === active ? "page" : null,
     onclick: () => { if (id !== active) go(id); },

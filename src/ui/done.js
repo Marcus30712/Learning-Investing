@@ -39,6 +39,9 @@ export function render(root, app, params = {}) {
       lesson && lesson.summary && lesson.summary.length
         ? el("section", { class: "panel summary" }, el("h2", null, t`오늘 배운 것`), el("ol", null, lesson.summary.map((s) => el("li", null, s))))
         : null,
+      !review && lesson && lesson.lab && app.cfg.features.labs
+        ? el("button", { type: "button", class: "btn ghost wide", id: "try-lab", onclick: () => app.show("labs", { lab: lesson.lab }) }, icon("flask"), t`실험실에서 해 보기`)
+        : null,
       quests.length || g.chest
         ? el("section", { class: "panel" }, el("h2", null, t`끝낸 퀘스트`), el("ul", { class: "plain" },
           quests.map((q) => el("li", null, icon("check"), el("span", null, tx(`quest.${q.id}.name`, q.name)), el("b", { class: "plus" }, `+${q.reward}`))),

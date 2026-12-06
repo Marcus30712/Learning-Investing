@@ -335,3 +335,18 @@ def test_lint_date_word_without_number_is_fine(tmp_path):
 
 def test_no_lint_example_pack_still_clean():
     assert cp.check_pack(os.path.join(ROOT, "tests", "fixtures", "packs-example", "example-co")).errors == []
+
+
+def test_lesson_lab_must_be_known(tmp_path):
+    ok = good_lesson(); ok["lab"] = "compound"
+    assert not errs(write_pack(tmp_path, [ok]))
+    t2 = tmp_path / "b"; t2.mkdir()
+    bad = good_lesson(); bad["lab"] = "x"
+    assert "lab" in errs(write_pack(t2, [bad]))
+
+
+def test_lab_ids_match_app():
+    src = open(os.path.join(ROOT, "src", "labs", "view.js"), encoding="utf-8").read()
+    import re as _re
+    js = _re.search(r"LAB_IDS = \[([^\]]*)\]", src).group(1)
+    assert cp.LAB_IDS == _re.findall(r'"([a-z]+)"', js)

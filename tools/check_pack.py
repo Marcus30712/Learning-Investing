@@ -19,6 +19,7 @@ PACKS_DIR = os.path.join(ROOT, "data", "packs")
 ITEM_TYPES = ["choice", "blank", "order", "truefalse", "match", "best", "speak"]
 SPEAK_MODES = ["interview", "customer", "explain"]
 ASOF_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa"]
 TEXT_KEYS = ("say", "q", "text", "customer", "explain", "options", "model", "chips", "lines")
 PACK_REQUIRED = ["id", "name", "role", "summary", "lang", "version", "focus", "sources", "chapters"]
 MIN_ITEMS, MAX_ITEMS = 6, 10
@@ -181,6 +182,8 @@ def _lesson_errors(lesson, source_ids, lint=None):
     for key in ("id", "title", "goal"):
         if not _str(lesson.get(key)):
             errs.append(f"{key} 칸이 없어요")
+    if "lab" in lesson and lesson["lab"] not in LAB_IDS:
+        errs.append(f"lab은 {', '.join(LAB_IDS)} 중 하나여야 해요")
     if not _strs(lesson.get("summary"), 1):
         errs.append("summary는 글 1줄 이상의 배열이어야 해요")
     cards = lesson.get("cards")

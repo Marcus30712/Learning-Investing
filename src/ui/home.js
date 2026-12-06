@@ -134,5 +134,5 @@ export function render(root, app) {
       questPanel(app),
       chapterList(app, pack, curId),
       badgePanel(app)),
-    tabBar("home", (id) => app.show(id))));
+    tabBar("home", (id) => app.show(id), app.cfg.features)));
 }

@@ -73,5 +73,5 @@ export function render(root, app) {
         el("button", { type: "button", class: "btn ghost", id: "import", onclick: () => fileInput.click() }, t`저장 가져오기`),
         fileInput), t`기록은 이 브라우저에만 있어요. 가끔 내보내 두면 다른 기기로 옮기거나 되살릴 수 있어요.`),
       el("p", { class: "muted center version" }, t`판 ${VERSION()}`, pack && pack.version ? ` · ${t`자료 ${pack.version}`}` : "")),
-    tabBar("settings", (id) => app.show(id))));
+    tabBar("settings", (id) => app.show(id), app.cfg.features)));
 }
