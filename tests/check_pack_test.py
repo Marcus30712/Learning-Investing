@@ -379,3 +379,15 @@ def test_invest_pack_dates_rule_words():
     """투자 팩의 기준일 낱말에 법인세·감면·위험자산이 들어 있다"""
     pack = json.load(open(os.path.join(ROOT, "data", "packs", "invest", "pack.json"), encoding="utf-8"))
     assert {"법인세", "감면", "위험자산"} <= set(pack["lint"]["dateWords"])
+
+
+def test_new_labs_goal_and_repay_allowed(tmp_path):
+    for lab in ("goal", "repay"):
+        ok = good_lesson(); ok["lab"] = lab
+        assert "lab" not in errs(write_pack(tmp_path, [ok], name=lab)), lab
+
+
+def test_invest_pack_dates_money_basics_words():
+    """6~9장의 보험료율·최고금리·소득공제·요율 숫자도 기준일을 붙이게 한다"""
+    pack = json.load(open(os.path.join(ROOT, "data", "packs", "invest", "pack.json"), encoding="utf-8"))
+    assert {"보험료율", "최고금리", "소득공제", "요율"} <= set(pack["lint"]["dateWords"])

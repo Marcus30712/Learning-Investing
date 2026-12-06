@@ -12,7 +12,7 @@ from browser_test import ROOT, dev_server, fits, home_ready, load_lesson, play, 
 
 INVEST = os.path.join(ROOT, "tests", "fixtures", "packs-invest")
 FEAT = os.path.join(ROOT, "tests", "fixtures", "app.features.json")
-LABS = ["compound", "dca", "leverage", "recovery", "isa", "pension"]
+LABS = ["compound", "dca", "leverage", "recovery", "isa", "pension", "goal", "repay"]
 BAD = re.compile(r"NaN|Infinity|undefined|null|-\d")
 
 
@@ -55,7 +55,7 @@ def test_labs_tab_lists_five(open_page, invest_url):
     page = p.page
     page.locator('[data-go="labs"]').click()
     page.wait_for_selector(".labs-screen")
-    expect(page.locator(".lab-card")).to_have_count(6)
+    expect(page.locator(".lab-card")).to_have_count(8)
     fits(page, "실험실 목록")
     page.set_viewport_size({"width": 360, "height": 640})
     clear_of_tabbar(page, ".lab-card", "실험실 목록")

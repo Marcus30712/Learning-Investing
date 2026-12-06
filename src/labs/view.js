@@ -1,9 +1,9 @@
-// 실험실 6개의 입력(슬라이더·고르기) 정의와 결과 글. DOM 없이 쓰는 순수 부분.
-import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare, pensionCredit } from "./math.js";
+// 실험실 8개의 입력(슬라이더·고르기) 정의와 결과 글. DOM 없이 쓰는 순수 부분.
+import { compound, dca, lumpSum, leverage, recoveryNeeded, twoPaths, taxCompare, pensionCredit, goalSaving, repayCompare } from "./math.js";
 import { PRICE_PATHS } from "./paths.js";
 import { asOfLine } from "../core/asof.js";
 
-export const LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa", "pension"];
+export const LAB_IDS = ["compound", "dca", "leverage", "recovery", "isa", "pension", "goal", "repay"];
 
 const EXAMPLE = "시작 값은 예시 값이에요";
 const range = (key, label, min, max, step, value, unit) => ({ kind: "range", key, label, min, max, step, value, unit });
@@ -63,6 +63,26 @@ export const LAB_DEFS = {
       range("salary", "총급여(1년)", 20000000, 150000000, 5000000, 45000000, "won"),
       range("pension", "연금저축에 넣을 돈", 0, 9000000, 500000, 4000000, "won"),
       range("irp", "IRP에 넣을 돈", 0, 9000000, 500000, 2000000, "won"),
+    ],
+  },
+  goal: {
+    title: "목표 금액 모으기",
+    desc: "모으고 싶은 금액과 기간을 정하면 매달 얼마씩 넣어야 하는지 알려 줘요.",
+    exampleNote: EXAMPLE,
+    inputs: [
+      range("target", "목표 금액", 1000000, 100000000, 1000000, 10000000, "won"),
+      range("months", "기간", 6, 120, 6, 24, "개월"),
+      range("rate", "연 수익률", 0, 10, 0.5, 3, "%"),
+    ],
+  },
+  repay: {
+    title: "상환 방식 비교",
+    desc: "같은 돈을 빌려도 갚는 방식에 따라 첫 달 낼 돈과 총이자가 달라져요.",
+    exampleNote: EXAMPLE,
+    inputs: [
+      range("principal", "빌린 돈", 1000000, 100000000, 1000000, 30000000, "won"),
+      range("rate", "연 금리", 1, 15, 0.5, 5, "%"),
+      range("years", "기간", 1, 10, 1, 3, "년"),
     ],
   },
 };
@@ -168,6 +188,41 @@ export function labResult(id, v, rates) {
       chart: "bars",
       note: "실제 환급액은 내야 할 세금(결정세액)보다 클 수 없고, 다른 공제에 따라 달라져요.",
       asOf: asOfLine(rates && rates.asOf),
+    };
+  }
+  if (id === "goal") {
+    const r = goalSaving({ target: v.target, months: v.months, annualRate: v.rate / 100 });
+    return {
+      lines: [
+        { label: "매달 모을 돈", value: won(r.monthly) },
+        { label: "내가 넣는 돈(합계)", value: won(r.principal) },
+        { label: "불어난 돈", value: won(Math.max(0, r.gain)) },
+      ],
+      series: [{ label: "내가 넣는 돈", values: [r.principal] }, { label: "목표 금액", values: [v.target] }],
+      chart: "bars",
+      note: "수익률은 해마다 같다고 가정한 예시예요. 실제 수익률은 오르내려요.",
+      asOf: null,
+    };
+  }
+  if (id === "repay") {
+    const r = repayCompare({ principal: v.principal, annualRate: v.rate / 100, years: v.years });
+    return {
+      lines: [
+        { label: "원리금균등 첫 달", value: won(r.equal.first) },
+        { label: "원리금균등 총이자", value: won(r.equal.interest) },
+        { label: "원금균등 첫 달", value: won(r.principalEven.first) },
+        { label: "원금균등 총이자", value: won(r.principalEven.interest) },
+        { label: "만기일시 첫 달(이자만)", value: won(r.bullet.first) },
+        { label: "만기일시 총이자", value: won(r.bullet.interest) },
+      ],
+      series: [
+        { label: "원리금균등", values: [r.equal.interest] },
+        { label: "원금균등", values: [r.principalEven.interest] },
+        { label: "만기일시", values: [r.bullet.interest] },
+      ],
+      chart: "bars",
+      note: "금리가 끝까지 같다고 가정한 예시예요. 실제 대출은 금리 방식과 수수료에 따라 달라요.",
+      asOf: null,
     };
   }
   return { lines: [], series: [], chart: "bars", note: null, asOf: null };
