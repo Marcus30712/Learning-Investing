@@ -53,11 +53,13 @@ function renderLab(root, app, id, extra = null) {
   const out = el("section", { class: "lab-out", "aria-live": "polite" });
   const update = () => {
     const res = labResult(id, vals, rates);
-    out.replaceChildren(
+    // replaceChildren은 null을 "null" 글자로 넣으므로 빈 칸은 걸러 낸다
+    out.replaceChildren(...[
       el("dl", { class: "lab-lines" }, res.lines.flatMap((l) => [el("dt", null, l.label), el("dd", null, l.value)])),
       chart(res),
       res.note ? el("p", { class: "muted lab-note" }, res.note) : null,
-      res.asOf ? el("p", { class: "asof-line" }, res.asOf) : null);
+      res.asOf ? el("p", { class: "asof-line" }, res.asOf) : null,
+    ].filter(Boolean));
   };
   const control = (inp) => {
     const val = el("output", { class: "lab-val" }, inputText(inp, vals[inp.key]));

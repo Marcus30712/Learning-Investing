@@ -13,7 +13,7 @@ from browser_test import ROOT, dev_server, fits, home_ready, load_lesson, play, 
 INVEST = os.path.join(ROOT, "tests", "fixtures", "packs-invest")
 FEAT = os.path.join(ROOT, "tests", "fixtures", "app.features.json")
 LABS = ["compound", "dca", "leverage", "recovery", "isa"]
-BAD = re.compile(r"NaN|Infinity|undefined|-\d")
+BAD = re.compile(r"NaN|Infinity|undefined|null|-\d")
 
 
 @pytest.fixture(scope="module")
