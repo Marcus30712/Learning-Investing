@@ -33,4 +33,7 @@ A mobile app that teaches **investing and money basics** to busy office workers 
 
 </details>
 
-Built on [Learning App Template](https://github.com/Fullcharge13/Learning-App-Template). Code under the MIT License.
+Built on [Learning App Template](https://github.com/Fullcharge13/Learning-App-Template). Code under the MIT License (`LICENSE`).
+
+Lesson content (`data/`), Hanyeoreum artwork (`art/`) and card news images (`docs/img/card-*`) are not covered by the MIT License.
+Copyright (c) 2026 Marcus30712. All rights reserved.
