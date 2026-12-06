@@ -19,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The MIT License above applies to the source code only.
+
+The following are not covered by the MIT License:
+- Lesson content in data/
+- Hanyeoreum character artwork in art/
+- Card news images in docs/img/card-*
+
+Copyright (c) 2026 Marcus30712. All rights reserved.

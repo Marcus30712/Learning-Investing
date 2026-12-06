@@ -44,4 +44,7 @@
 
 </details>
 
-[Learning App Template](https://github.com/Fullcharge13/Learning-App-Template)을 바탕으로 만들었어요. 코드는 MIT 라이선스예요.
+[Learning App Template](https://github.com/Fullcharge13/Learning-App-Template)을 바탕으로 만들었어요. 코드는 MIT 라이선스예요(`LICENSE`).
+
+레슨 내용(`data/`), 한여름 그림(`art/`), 카드뉴스(`docs/img/card-*`)는 MIT 라이선스에 들어가지 않아요.
+Copyright (c) 2026 Marcus30712. All rights reserved.
