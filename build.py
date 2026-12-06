@@ -36,7 +36,8 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 TARGET = ["es2022", "safari16"]
-OWNED = ("index.html", "manifest.webmanifest", "sw.js", "icons", "packs")
+OWNED = ("index.html", "manifest.webmanifest", "sw.js", "icons", "packs", "art")
+ART_DIR = os.path.join(ROOT, "art")
 FILE_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -258,6 +259,24 @@ def make_html(config_raw, cfg, version, index, files, en, b):
     return html
 
 
+def copy_art(out):
+    """art/<묶음>/*.webp(안내 캐릭터 그림)을 out/art/로 복사하고 상대 경로 목록을 돌려준다. 원본 시트(png)는 빼고."""
+    files = []
+    if not os.path.isdir(ART_DIR):
+        return files
+    for sub in sorted(os.listdir(ART_DIR)):
+        src = os.path.join(ART_DIR, sub)
+        if not os.path.isdir(src):
+            continue
+        for name in sorted(os.listdir(src)):
+            if not name.endswith(".webp"):
+                continue
+            os.makedirs(os.path.join(out, "art", sub), exist_ok=True)
+            shutil.copyfile(os.path.join(src, name), os.path.join(out, "art", sub, name))
+            files.append(f"art/{sub}/{name}")
+    return files
+
+
 def clean(out):
     for name in OWNED:
         p = os.path.join(out, name)
@@ -306,7 +325,7 @@ def build(out, packs_dir, config_path):
     with open(os.path.join(out, "manifest.webmanifest"), "wb") as f:
         f.write(man_body)
 
-    icon_files = icon.files()
+    icon_files = icon.files() + copy_art(out)
     app_files = ["./", "index.html", "manifest.webmanifest"] + icon_files
     chapter_list = sorted(bodies)
     h = hashlib.sha256(data)

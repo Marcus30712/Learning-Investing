@@ -78,6 +78,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         p = urllib.parse.urlsplit(path).path
+        if p.startswith("/art/"):
+            self.directory = os.path.join(ROOT, "art")
+            return super().translate_path(p[len("/art"):])
         if p.startswith("/packs/"):
             self.directory = self.packs_dir
             return super().translate_path(p[len("/packs"):])
