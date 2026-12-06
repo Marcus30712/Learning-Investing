@@ -351,3 +351,11 @@ button { cursor: pointer; }
 .lab-bar { display: block; height: 100%; background: var(--ink-2); border-radius: 6px; }
 .lab-bar.s1 { background: var(--accent); }
 .lab-note { font-size: .84rem; margin: 8px 0 0; }
+/* 한여름 말풍선 */
+.guide { display: flex; gap: 10px; align-items: flex-end; margin: 0 0 12px; }
+.guide-face { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent-soft); object-fit: cover; object-position: top; }
+.guide-say { position: relative; margin: 0; padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.guide-name { display: block; font-size: .74rem; color: var(--accent-ink); }
+.guide.small { margin: 8px 0; }
+.guide.small .guide-face { width: 40px; height: 40px; }
+.guide.small .guide-say { font-size: .9rem; padding: 6px 10px; }

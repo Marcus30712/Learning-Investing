@@ -79,3 +79,30 @@ def test_lesson_end_opens_its_lab(open_page, invest_url):
     page.locator("#try-lab").click()
     page.wait_for_selector('.lab-screen[data-lab="recovery"]')
     assert p.errors == []
+
+
+def test_guide_bubbles_show(open_page, invest_url):
+    p = open_home(open_page, invest_url)
+    page = p.page
+    expect(page.locator(".home-screen .guide")).to_have_count(1)
+    expect(page.locator(".home-screen .guide-name")).to_have_text("한여름")
+    fits(page, "홈 말풍선")
+    page.locator('[data-go="labs"]').click()
+    expect(page.locator(".labs-screen .guide")).to_have_count(1)
+    page.locator('[data-go="home"]').click()
+    home_ready(page)
+    page.locator("#now-start").click()
+    page.wait_for_selector(".card-view")
+    expect(page.locator(".card-view .guide")).to_have_count(1)
+    lesson = load_lesson(INVEST, "mini-co", "1-1")
+    page.locator("#next").click()
+    from browser_test import answer
+    idx = int(page.locator(".item-view").get_attribute("data-index"))
+    answer(page, lesson["items"][idx])
+    expect(page.locator(".result .guide")).to_have_count(1)
+    fits(page, "결과 말풍선")
+    page.locator("#next").click()
+    play(page, lesson)
+    expect(page.locator(".done-screen .guide")).to_have_count(1)
+    fits(page, "끝 말풍선")
+    assert p.errors == []

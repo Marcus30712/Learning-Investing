@@ -16,6 +16,8 @@ import * as review from "./ui/review.js";
 import * as done from "./ui/done.js";
 import * as settings from "./ui/settings.js";
 import * as labs from "./labs/labs.js";
+import { setGuide } from "./guide/guide.js";
+import guideLines from "./guide/lines.json" with { type: "json" };
 import { setSourceView } from "./ui/sourceview.js";
 
 const SCREENS = { chooser, home, lesson, review, done, settings, labs };
@@ -114,6 +116,7 @@ function emptyScreen(cfg) {
 async function boot() {
   const cfg = loadConfig(window.APP_CONFIG);
   setSourceView(cfg.features.sourceView);
+  setGuide(cfg.features.guide, guideLines);
   document.documentElement.style.setProperty("--accent", cfg.color);
   applyTheme(themeKey(cfg));
   watchSystem(themeKey(cfg));

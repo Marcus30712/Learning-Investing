@@ -1,5 +1,6 @@
 // 레슨 화면: 설명 카드(출처 줄) → 문제(종류별) → 해설·「근거 보기」 → 틀린 문제 다시 → 말해 보기 → 끝.
 // 진행 순서는 lesson/lessonflow.js 상태 기계가 정하고, 이 파일은 그리기만 한다.
+import { say } from "../guide/guide.js";
 import { el, mount, icon, bar, dialog } from "./dom.js";
 import { renderItem, answerNode } from "./items.js";
 import { renderSpeak } from "./speak.js";
@@ -95,6 +96,7 @@ function run(root, app, pack, lesson) {
   function showCard(cur) {
     const first = cur.index === 0;
     mount(body, el("article", { class: "card-view" },
+      first ? say("lessonStart", "small") : null,
       first && lesson.goal ? el("p", { class: "goal-line" }, icon("book"), el("span", null, t`목표: ${lesson.goal}`)) : null,
       el("h1", { class: "lesson-title" }, lesson.title),
       el("p", { class: "card-count" }, t`설명 ${cur.index + 1}/${lesson.cards.length}`),
@@ -129,6 +131,7 @@ function run(root, app, pack, lesson) {
     result.replaceChildren(
       el("div", { class: `result-in ${ok ? "ok" : "bad"}` },
         el("p", { class: "result-head" }, icon(ok ? "check" : "cross"), el("b", null, ok ? t`정답이에요!` : t`아쉬워요`)),
+        say(ok ? "correct" : "wrong", "small"),
         ok ? null : answerNode(it),
         it.explain ? el("p", { class: "result-explain" }, it.explain) : null,
         asOfNode(it.asOf),

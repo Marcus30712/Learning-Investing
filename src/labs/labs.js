@@ -2,6 +2,7 @@
 import { el, mount, icon } from "../ui/dom.js";
 import { statusBar, tabBar } from "../ui/nav.js";
 import { t } from "../core/i18n.js";
+import { say } from "../guide/guide.js";
 import { LAB_IDS, LAB_DEFS, defaults, labResult, inputText } from "./view.js";
 import rates from "./rates.json" with { type: "json" };
 
@@ -39,6 +40,7 @@ function renderList(root, app) {
     statusBar(app.save, app.today()),
     el("main", null,
       el("h1", { class: "screen-title" }, t`실험실`),
+      say("labIntro"),
       el("ul", { class: "lab-list" }, LAB_IDS.map((id) => el("li", null,
         el("button", { type: "button", class: "lab-card", data: { lab: id }, onclick: () => app.show("labs", { lab: id }) },
           icon("flask"), el("span", null, el("b", null, LAB_DEFS[id].title), el("small", null, LAB_DEFS[id].desc))))))),

@@ -1,4 +1,5 @@
 // 레슨·복습 끝: 얻은 XP, 연속 기록, 첫 시도 정답률, 레벨업, 끝낸 퀘스트·상자, 새 배지, 오늘 배운 것
+import { say } from "../guide/guide.js";
 import { el, mount, icon } from "./dom.js";
 import { levelName } from "./nav.js";
 import { hintKindHere, openInstallSheet } from "./installsheet.js";
@@ -32,6 +33,7 @@ export function render(root, app, params = {}) {
         el("span", { class: "done-mark", "aria-hidden": "true" }, icon("check")),
         el("h1", null, review ? t`복습 완료!` : t`${lesson.id} 레슨 완료!`),
         review ? null : el("p", { class: "muted center" }, lesson.title)),
+      review ? null : say("lessonEnd"),
       g.level ? el("p", { class: "perk level" }, icon("star"), el("span", null, t`레벨 ${g.level.to} 달성: ${levelName(g.level.to)}`)) : null,
       g.milestone ? el("p", { class: "perk" }, icon("flame"), el("span", null, t`연속 ${g.milestone}일 달성!`)) : null,
       el("ul", { class: "tiles", "aria-label": t`받은 보상` }, tiles),
