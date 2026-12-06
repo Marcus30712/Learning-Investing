@@ -8,6 +8,7 @@ import { themeKey } from "../config.js";
 import { DAILY_GOALS } from "../core/rules.js";
 import { setDailyGoal } from "../appstate.js";
 import { checkImport, importCompare, notSaveText } from "../save/importsave.js";
+import { appMark } from "./appmark.js";
 
 const VERSION = () => (typeof window.APP_VERSION === "string" && window.APP_VERSION) || t`개발판`;
 
@@ -54,7 +55,7 @@ export function render(root, app) {
   const pack = app.pack();
   mount(root, el("div", { class: "screen settings-screen with-tabs" },
     el("header", { class: "top" },
-      el("span", { class: "app-mark", "aria-hidden": "true" }, app.cfg.iconText),
+      appMark(app.cfg),
       el("span", { class: "app-name" }, app.cfg.name)),
     el("main", null,
       el("h1", null, t`설정`),

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveTheme, cleanTheme } from "../../src/ui/theme.js";
 import { installHintKind } from "../../src/ui/installsheet.js";
+import { markContent } from "../../src/ui/appmark.js";
 
 const SRC = new URL("../../src", import.meta.url).pathname;
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -96,4 +97,16 @@ test("말해 보기 머리말: explain 모드는 동료에게 설명해 보기",
   assert.deepEqual(speakLabels("explain"), { cls: "explain", icon: "chat", head: "동료에게 설명해 보기", hint: "소리 내어 설명해 보세요", model: "모범 설명" });
   assert.equal(speakLabels("customer").head, "고객 문의");
   assert.equal(speakLabels("interview").head, "면접관 질문");
+});
+
+test("markContent: iconImage가 있으면 그림, 없으면 글자", () => {
+  assert.deepEqual(markContent({ iconText: "여", iconImage: "art/hanyeoreum/confident.webp" }), { img: "art/hanyeoreum/confident.webp" });
+  assert.deepEqual(markContent({ iconText: "여", iconImage: "" }), { text: "여" });
+  assert.deepEqual(markContent({ iconText: "학" }), { text: "학" });
+});
+
+test("왼쪽 위 박스(app-mark)는 appMark 하나로만 그린다", () => {
+  const bad = walk(SRC).filter((f) => f.endsWith(".js") && !f.endsWith("appmark.js"))
+    .filter((f) => /class: "app-mark"/.test(readFileSync(f, "utf8")));
+  assert.deepEqual(bad, []);
 });

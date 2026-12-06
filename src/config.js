@@ -1,5 +1,7 @@
 // 앱 설정(app.config.json) 읽기. 순수 함수: 파일을 읽지 않고 이미 파싱한 객체를 받는다.
 const ID_RE = /^[a-z0-9-]{2,40}$/;
+// 앱 표시 그림(왼쪽 위 박스·홈 화면 아이콘): 저장소 art/ 안의 그림만. build.py ICON_IMAGE_RE와 같다.
+export const ICON_IMAGE_RE = /^art\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(webp|png)$/;
 const DEFAULTS = Object.freeze({
   id: "learning-app",
   name: "학습 앱",
@@ -31,6 +33,7 @@ export function loadConfig(raw) {
     tagline: typeof r.tagline === "string" ? r.tagline.trim() : DEFAULTS.tagline,
     color: typeof r.color === "string" && /^#[0-9a-fA-F]{6}$/.test(r.color) ? r.color : DEFAULTS.color,
     iconText: str(r.iconText, DEFAULTS.iconText),
+    iconImage: typeof r.iconImage === "string" && ICON_IMAGE_RE.test(r.iconImage) ? r.iconImage : "",
     lang: r.lang === "en" ? "en" : "ko",
     keepExample: r.keepExample === true,
     features: loadFeatures(r.features),

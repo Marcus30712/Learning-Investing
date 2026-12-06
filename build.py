@@ -14,7 +14,7 @@
                                    APP_CHAPTER_FILES({회사: {"ch1.json": "packs/회사/ch1-<지문>.json"}}), APP_I18N_EN
   packs/<회사>/chN-<지문>.json      장 하나의 레슨 전체. 지문 = 파일 내용 sha256 앞 8자(같은 내용 → 같은 이름)
   manifest.webmanifest             홈 화면 앱 설명(이름·색은 app.config.json에서)
-  icons/*.png                      iconText 글자 아이콘(tools/icon.py)
+  icons/*.png                      iconText 글자 아이콘, 또는 iconImage 그림 아이콘(tools/icon.py)
   sw.js                            서비스 작업자(장 파일을 모두 미리 받아 오프라인에서도 레슨이 열림)
 
 규칙
@@ -317,7 +317,10 @@ def build(out, packs_dir, config_path):
         with open(os.path.join(out, name), "wb") as f:
             f.write(body)
 
-    icons = icon.render(out, cfg["iconText"], cfg["color"])
+    icon_image = cfg.get("iconImage") or ""
+    if icon_image and not os.path.isfile(os.path.join(ROOT, icon_image)):
+        fail(f"app.config.json의 iconImage 그림이 없어요: {icon_image}")
+    icons = icon.render(out, cfg["iconText"], cfg["color"], os.path.join(ROOT, icon_image) if icon_image else None)
     manifest = read_json(os.path.join(ROOT, "manifest.webmanifest"), "manifest.webmanifest")
     manifest.update({"name": cfg["name"], "short_name": cfg["name"], "description": cfg["tagline"],
                      "lang": cfg["lang"], "theme_color": cfg["color"], "icons": icons})
@@ -327,6 +330,10 @@ def build(out, packs_dir, config_path):
 
     feats = config_raw.get("features") if isinstance(config_raw.get("features"), dict) else {}
     art_files = copy_art(out) if feats.get("guide") is True else []  # 안내 캐릭터를 켠 앱만 표정 그림을 싣는다
+    if icon_image and icon_image not in art_files:  # 왼쪽 위 박스 그림은 늘 싣는다
+        os.makedirs(os.path.dirname(os.path.join(out, icon_image)), exist_ok=True)
+        shutil.copyfile(os.path.join(ROOT, icon_image), os.path.join(out, icon_image))
+        art_files.append(icon_image)
     icon_files = icon.files() + art_files
     app_files = ["./", "index.html", "manifest.webmanifest"] + icon_files
     chapter_list = sorted(bodies)

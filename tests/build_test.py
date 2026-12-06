@@ -369,3 +369,43 @@ def test_guide_faces_small():
     assert len(faces) == 9
     for f in faces:
         assert os.path.getsize(os.path.join(art, f)) <= 30 * 1024, f
+
+
+# ---------------------------------------------------------------- 앱 표시 그림(iconImage)
+
+FACE = "art/hanyeoreum/confident.webp"
+
+
+def test_icon_image_makes_picture_icons(tmp_path):
+    """iconImage를 쓰면 홈 화면 아이콘이 그 그림으로 만들어진다(글자 아이콘이 아님)"""
+    from PIL import Image
+    dist = built(tmp_path / "out", config=config_with(tmp_path, iconImage=FACE, iconText="여", color="#e8833a"))
+    with Image.open(os.path.join(ROOT, FACE)) as src:
+        want = src.convert("RGB").resize((512, 512)).getpixel((256, 200))
+    with Image.open(os.path.join(dist, "icons", "icon-512.png")) as im:
+        im = im.convert("RGBA")
+        assert im.size == (512, 512)
+        got = im.getpixel((256, 200))
+        assert max(abs(got[i] - want[i]) for i in range(3)) <= 24, (got, want)  # 얼굴 그림이지 주황 바탕이 아니다
+        assert im.getpixel((0, 0))[3] == 0  # 보통 아이콘은 모서리가 둥글다
+    for name, size in (("apple-touch-icon.png", 180), ("icon-maskable-512.png", 512), ("icon-192.png", 192)):
+        with Image.open(os.path.join(dist, "icons", name)) as im:
+            assert im.size == (size, size)
+            if name != "icon-192.png":
+                assert im.convert("RGBA").getpixel((0, 0))[3] == 255, name  # 꽉 찬 사각형
+
+
+def test_icon_image_copied_and_precached_without_guide(tmp_path):
+    """안내 캐릭터가 꺼져 있어도 iconImage 그림은 배포판에 실리고 미리 받는다"""
+    dist = built(tmp_path / "out", config=config_with(tmp_path, iconImage=FACE))
+    assert os.path.isfile(os.path.join(dist, FACE))
+    assert not os.path.exists(os.path.join(dist, "art", "hanyeoreum", "joy.webp"))  # 다른 표정은 안 싣는다
+    with open(os.path.join(dist, "sw.js"), encoding="utf-8") as f:
+        assert json.dumps(FACE) in f.read()
+
+
+def test_icon_image_missing_file_stops_build(tmp_path):
+    """모양은 맞는데 파일이 없으면 알기 쉬운 말로 멈춘다"""
+    r = run_build(tmp_path / "out", config=config_with(tmp_path, iconImage="art/hanyeoreum/nope.webp"))
+    assert r.returncode == 1
+    assert "iconImage" in r.stdout + r.stderr
