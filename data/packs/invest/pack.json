@@ -24,6 +24,125 @@
    "title": "소득세법 제129조 (원천징수세율)",
    "kind": "web",
    "url": "https://www.law.go.kr/법령/소득세법/제129조"
+  },
+  {
+   "id": "law-pension",
+   "title": "소득세법 제59조의3 (연금계좌세액공제)",
+   "kind": "web",
+   "url": "https://www.law.go.kr/법령/소득세법/제59조의3"
+  },
+  {
+   "id": "notes",
+   "title": "계산과 개념 메모 (docs/research/concepts.md)",
+   "kind": "md"
+  },
+  {
+   "id": "spdji-sp500",
+   "title": "S&P Dow Jones Indices, S&P 500 브로셔",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-brochure.pdf"
+  },
+  {
+   "id": "spdji-gics",
+   "title": "S&P Dow Jones Indices, S&P 500 섹터 지수와 GICS 개요",
+   "kind": "web",
+   "url": "https://spglobal.com/spdji/en/documents/education/talking-points-an-overview-of-sp-500-sector-indices-and-25-years-of-gics.pdf"
+  },
+  {
+   "id": "spiva-2025",
+   "title": "S&P Dow Jones Indices, SPIVA U.S. Scorecard Year-End 2025",
+   "kind": "web",
+   "url": "https://spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf"
+  },
+  {
+   "id": "spiva-numbers",
+   "title": "S&P Dow Jones Indices, SPIVA by the Numbers",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/index-tv/article/spiva-by-the-numbers-a-global-perspective/"
+  },
+  {
+   "id": "kbam-etf-tax",
+   "title": "KB자산운용, 해외 투자 ETF는 세금을 어떻게 낼까? (2026년 6월 기준)",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/domestic-vs-overseas-etf-tax-comparison"
+  },
+  {
+   "id": "kbam-etf-domestic",
+   "title": "KB자산운용, 국내 상장 ETF는 세금 어떻게 낼까? (2026년 6월 기준)",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/etf-tax-guide-domestic-vs-other-types"
+  },
+  {
+   "id": "kbsec-overseas",
+   "title": "KB증권, 해외주식 양도소득세 안내",
+   "kind": "web",
+   "url": "https://www.kbsec.com/go.able?linkcd=s040426040000"
+  },
+  {
+   "id": "kbam-pension-deduct",
+   "title": "KB자산운용, 내 연봉으로 연금 세액공제는 얼마나 받을 수 있을까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/pension/guide/pension-tax-deduction-refund-guide"
+  },
+  {
+   "id": "kbam-pension-tax",
+   "title": "KB자산운용, 연금 받을 때 세금은 얼마나 낼까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/fund/pension/guide/pension-withdrawal-income-tax-guide-15-million-threshold"
+  },
+  {
+   "id": "fsc-pension",
+   "title": "금융위원회, 퇴직연금감독규정 개정 (DC·IRP 위험자산 투자한도)",
+   "kind": "web",
+   "url": "https://fsc.go.kr/no010101/71642"
+  },
+  {
+   "id": "fsc-tdf",
+   "title": "금융위원회, 퇴직연금 운용규제 개선 (적격 TDF 100% 투자 허용)",
+   "kind": "web",
+   "url": "https://www.fsc.go.kr/no010101/73294"
+  },
+  {
+   "id": "spdji-aristocrats",
+   "title": "S&P Dow Jones Indices, Dividend Aristocrats",
+   "kind": "web",
+   "url": "https://www.spglobal.com/spdji/en/landing/topic/aristocrats"
+  },
+  {
+   "id": "fss-coveredcall",
+   "title": "금융감독원, 커버드콜 ETF 관련 투자자 유의사항 안내 (2026.12.2)",
+   "kind": "web",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290498"
+  },
+  {
+   "id": "kbam-coveredcall",
+   "title": "KB자산운용, 월분배·커버드콜 ETF는 어떻게 다를까?",
+   "kind": "web",
+   "url": "https://kbam.co.kr/insights/guide/monthly-dividend-covered-call-etf-guide"
+  },
+  {
+   "id": "molit-reits",
+   "title": "국토교통부, 리츠(REITs) 관련 Q&A",
+   "kind": "web",
+   "url": "https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=406"
+  },
+  {
+   "id": "kdi-bond",
+   "title": "KDI 경제교육·정보센터, 채권과 이자율",
+   "kind": "web",
+   "url": "https://eiec.kdi.re.kr/material/ecoQueView.do?idx=4343"
+  },
+  {
+   "id": "kb-mmf",
+   "title": "KB국민은행 KB의 생각, MMF 뜻과 CMA와의 차이",
+   "kind": "web",
+   "url": "https://kbthink.com/fund/mmf.html"
+  },
+  {
+   "id": "bengen-1994",
+   "title": "William P. Bengen, Determining Withdrawal Rates Using Historical Data (1994)",
+   "kind": "web",
+   "url": "https://www.financialplanningassociation.org/sites/default/files/2021-05/It%20Was%2020%20Years%20Ago%20Today.pdf"
   }
  ],
  "lint": {
