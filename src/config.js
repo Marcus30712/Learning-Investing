@@ -12,7 +12,7 @@ const DEFAULTS = Object.freeze({
   keepExample: false,
 });
 
-const FEATURE_DEFAULTS = Object.freeze({ guide: false, labs: false, explain: false, sourceView: true, intro: false, glossary: false, update: false, homeLang: false });
+const FEATURE_DEFAULTS = Object.freeze({ guide: false, labs: false, explain: false, sourceView: true, intro: false, glossary: false, update: false, homeLang: false, basket: false });
 
 /** 기능 켜기·끄기 값. 불리언이 아닌 값은 기본값 */
 function loadFeatures(raw) {

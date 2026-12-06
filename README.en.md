@@ -16,6 +16,7 @@ A mobile app that teaches **investing and money basics** to busy office workers 
 - Open it on your phone and choose **Add to Home Screen** to use it like an app. It works offline.
 - Progress stays on this device. Move it with **Export save** and **Import** in Settings.
 - If you see an old version, tap **Get the latest update** in Settings.
+- Put the XP you earn into **Baskets** (bottom tab). It is a made-up market that moves each day; your level stays the same.
 
 <details>
 <summary><b>Chapters</b> (9 chapters · 49 lessons)</summary>

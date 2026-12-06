@@ -5,7 +5,7 @@ import { statusBar, tabBar } from "./nav.js";
 import { curriculum, nextLesson } from "../pack/curriculum.js";
 import { dueToday } from "../lesson/review.js";
 import { QUESTS, CHEST_XP } from "../reward/quests.js";
-import { BADGES } from "../reward/badges.js";
+import { visibleBadges } from "../reward/badges.js";
 import { t, tx, lang } from "../core/i18n.js";
 import { appMark } from "./appmark.js";
 
@@ -115,10 +115,11 @@ function chapterList(app, pack, curId) {
 }
 
 function badgePanel(app) {
-  const have = new Set(app.save.badges);
+  const shown = visibleBadges(app.cfg.features);
+  const have = new Set(app.save.badges.filter((id) => shown.some((b) => b.id === id)));
   return el("section", { class: "panel badges" },
-    el("h2", null, t`배지 ${have.size}/${BADGES.length}`),
-    el("ul", { class: "badge-list" }, BADGES.map((b) => el("li", { class: `badge${have.has(b.id) ? " got" : ""}`, title: tx(`badge.${b.id}.desc`, b.desc) },
+    el("h2", null, t`배지 ${have.size}/${shown.length}`),
+    el("ul", { class: "badge-list" }, shown.map((b) => el("li", { class: `badge${have.has(b.id) ? " got" : ""}`, title: tx(`badge.${b.id}.desc`, b.desc) },
       icon("badge"), el("span", null, tx(`badge.${b.id}.name`, b.name)),
       el("span", { class: "sr" }, have.has(b.id) ? t`받음` : t`아직`)))));
 }

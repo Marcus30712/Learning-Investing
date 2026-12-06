@@ -21,7 +21,7 @@ test("constants and new save shape", () => {
   assert.equal(SAVE_VER, 1);
   const s = newSave();
   assert.deepEqual(Object.keys(s).sort(), [
-    "badges", "currentPack", "levels", "packs", "quests", "saveVer", "settings", "stats", "streak", "xp",
+    "badges", "basket", "currentPack", "levels", "packs", "quests", "saveVer", "settings", "stats", "streak", "xp",
   ]);
   assert.equal(s.saveVer, 1);
   assert.equal(s.xp, 0);
@@ -322,4 +322,25 @@ test("migrate: seenIntro가 true가 아니면 false로 고친다", () => {
   assert.equal(migrate({ settings: { seenIntro: "no" } }).settings.seenIntro, false);
   assert.equal(migrate({ settings: { seenIntro: 1 } }).settings.seenIntro, false);
   assert.equal(migrate({ settings: { seenIntro: true } }).settings.seenIntro, true);
+});
+
+test("basket: new save has empty basket", () => {
+  assert.deepEqual(newSave().basket, { putIn: 0, lastDay: null, firstDay: null, lastMoveDay: null, fees: 0, holdings: { stock: 0, bond: 0, cash: 0, hot: 0 }, history: [] });
+});
+
+test("basket: migrate fills and cleans basket", () => {
+  assert.deepEqual(migrate({ saveVer: 1, xp: 5 }).basket, newSave().basket);
+  const b = migrate({ saveVer: 1, xp: 5, basket: {
+    putIn: -5, lastDay: "어제", firstDay: "2026-12-01", lastMoveDay: 3, fees: NaN,
+    holdings: { stock: "x", bond: 12.5, cash: -1, hot: Infinity, gold: 9 },
+    history: [["bad", 1], ["2026-12-01", 5], ["2026-12-02", "x"], "no"],
+  } }).basket;
+  assert.equal(b.putIn, 0);
+  assert.equal(b.lastDay, null);
+  assert.equal(b.firstDay, "2026-12-01");
+  assert.equal(b.lastMoveDay, null);
+  assert.equal(b.fees, 0);
+  assert.deepEqual(b.holdings, { stock: 0, bond: 12.5, cash: 0, hot: 0 });
+  assert.deepEqual(b.history, [["2026-12-01", 5]]);
+  assert.deepEqual(migrate({ saveVer: 1, basket: "broken" }).basket, newSave().basket);
 });

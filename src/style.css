@@ -380,3 +380,23 @@ button { cursor: pointer; }
 .gl-def { padding: 0 12px 10px; }
 .gl-def p { margin: 4px 0; overflow-wrap: anywhere; }
 .gl-empty { padding: 12px; }
+
+/* ---------- 한여름의 바구니 ---------- */
+.tab { min-width: 0; }
+.tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.basket-sum { display: grid; gap: 8px; }
+.basket-total-line { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1.6rem; }
+.basket-total-line svg { width: 26px; height: 26px; }
+.basket-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: .9rem; }
+.basket-facts dt { color: var(--ink-2); }
+.basket-facts dd { margin: 0; text-align: right; font-weight: 700; }
+.basket-chart { width: 100%; height: auto; }
+.basket-line { stroke: var(--accent-ink); }
+.basket-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.basket-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.basket-name { display: flex; flex-direction: column; min-width: 0; }
+.basket-value { align-self: center; font-size: 1.1rem; }
+.basket-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.basket-actions .btn { flex: 1; }
+.basket-note { margin-top: 14px; font-size: .85rem; }
+.basket-sheet .modal-actions { flex-wrap: wrap; }

@@ -2,7 +2,7 @@
 import { el } from "../ui/dom.js";
 
 export const FACES = ["base", "joy", "confident", "think", "surprise", "worry", "angry", "tired", "fired"];
-export const SITUATIONS = ["morning", "afternoon", "evening", "lessonStart", "correct", "wrong", "lessonEnd", "streakBroken", "labIntro", "intro", "glossaryIntro"];
+export const SITUATIONS = ["morning", "afternoon", "evening", "lessonStart", "correct", "wrong", "lessonEnd", "streakBroken", "labIntro", "intro", "glossaryIntro", "basketEmpty", "basketUp", "basketDown", "basketFlat", "basketHold"];
 
 let on = false;
 let lines = null;
@@ -15,6 +15,15 @@ export function pickLine(data, situation, rand = Math.random) {
   if (!list.length) return null;
   const i = Math.min(list.length - 1, Math.floor(rand() * list.length));
   return list[i];
+}
+
+/** 바구니 화면 상황: 비었음 → 30일 넘게 들고 감 → 어제 움직임(±0.2%) */
+export function basketSituation(sum) {
+  if (!sum || !(sum.putIn > 0)) return "basketEmpty";
+  if (sum.holdDays >= 30) return "basketHold";
+  const before = sum.total - sum.yesterday;
+  const r = before > 0 ? sum.yesterday / before : 0;
+  return r > 0.002 ? "basketUp" : r < -0.002 ? "basketDown" : "basketFlat";
 }
 
 /** 시간대 인사 */

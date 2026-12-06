@@ -17,12 +17,13 @@ import * as done from "./ui/done.js";
 import * as settings from "./ui/settings.js";
 import * as labs from "./labs/labs.js";
 import * as glossary from "./glossary/glossary.js";
+import * as basket from "./basket/screen.js";
 import { setGuide } from "./guide/guide.js";
 import { maybeShowIntro } from "./guide/intro.js";
 import guideLines from "./guide/lines.json" with { type: "json" };
 import { setSourceView } from "./ui/sourceview.js";
 
-const SCREENS = { chooser, home, lesson, review, done, settings, labs, glossary };
+const SCREENS = { chooser, home, lesson, review, done, settings, labs, glossary, basket };
 const root = document.getElementById("app");
 
 async function fetchJson(url) {
@@ -99,6 +100,7 @@ function createApp(cfg, index, loaded) {
       let screen = SCREENS[name] ? name : "home";
       if (screen === "labs" && !cfg.features.labs) screen = "home";
       if (screen === "glossary" && !cfg.features.glossary) screen = "home";
+      if (screen === "basket" && !cfg.features.basket) screen = "home";
       if ((screen === "home" || screen === "lesson" || screen === "review") && !app.pack()) screen = "chooser";
       app.screen = screen;
       document.title = cfg.name;

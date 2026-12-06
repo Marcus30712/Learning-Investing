@@ -3,13 +3,16 @@ import { makePackIndex } from "./pack/packs.js";
 import { pruneReview } from "./lesson/review.js";
 import { DAILY_GOALS, nextDay, rollDay } from "./core/rules.js";
 import { ensureQuests } from "./reward/quests.js";
+import { advance } from "./basket/market.js";
+import { newBasket } from "./basket/basket.js";
 
 const arr = (v) => (Array.isArray(v) ? v : []);
 const lessonsOf = (c) => arr(c && c.lessons);
 
 /** 하루 시작 정리: 날이 바뀌었으면 연속 기록을 확인하고 오늘 퀘스트를 고른다(앱을 열 때, 날이 바뀔 때, 저장을 가져온 뒤) */
 export function startDay(save, today) {
-  return ensureQuests(rollDay(save, today).save, today);
+  const s = ensureQuests(rollDay(save, today).save, today);
+  return { ...s, basket: advance(s.basket || newBasket(), today) }; // 바구니는 어제까지 따라잡기(비어 있으면 날짜만)
 }
 
 /** 예시가 아닌 회사가 하나라도 있으면 예시 회사를 뺀다(keepExample이면 둔다) */
